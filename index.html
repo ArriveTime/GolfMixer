@@ -3,33 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A1F14">
 
 <title>GolfMixer.com — The Gold Standard for the Golf Community</title>
 
-<meta name="description" content="GolfMixer.com connects golfers with golf courses, mixers, groups, clubhouse socials, golfer profiles and golf resources.">
-<meta name="theme-color" content="#0A1F14">
+<meta name="description" content="Find golf courses, create golf mixers, organize foursomes, check golf weather, keep score and explore the golf community. Free to use. No registration required.">
 
-<!-- Replace YOURCODE with your GoatCounter site code.
-     This is intentionally invisible to visitors. -->
-<script data-goatcounter="https://YOURCODE.goatcounter.com/count"
-        async
-        src="https://gc.zgo.at/count.v5.js"
-        crossorigin="anonymous"
-        integrity="sha384-atnOLvQ9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://golfmixer.com/">
 
-<script src="https://cdn.tailwindcss.com"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="GolfMixer.com — The Gold Standard for the Golf Community">
+<meta property="og:description" content="Find a Course. Find a Foursome. Find Your Community.">
+<meta property="og:url" content="https://golfmixer.com/">
+<meta property="og:site_name" content="GolfMixer.com">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GolfMixer.com">
+<meta name="twitter:description" content="The Gold Standard for the Golf Community.">
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"GolfMixer.com",
+  "url":"https://golfmixer.com/",
+  "description":"Golf course discovery, golf invitations, weather, scorecards and golf community resources."
+}
+</script>
 
 <style>
+
 :root{
-  --golf-gold:#D4AF37;
-  --golf-dark:#0A1F14;
-  --golf-card:#122B1D;
-  --golf-accent:#1E4D32;
-  --golf-bg:#06120B;
-  --golf-text:#F3F4F6;
-  --golf-muted:#AAB8AE;
-  --danger:#dc2626;
-  --success:#22c55e;
+  --gold:#D4AF37;
+  --lightgold:#F4DF92;
+  --dark:#0A1F14;
+  --card:#122B1D;
+  --accent:#1E4D32;
+  --background:#06120B;
+  --text:#FFFFFF;
+  --muted:#D4E3D8;
+  --border:#3A684A;
 }
 
 *{
@@ -38,19 +57,26 @@
 
 html{
   scroll-behavior:smooth;
+  scroll-padding-top:125px;
+  color-scheme:dark;
 }
 
 body{
   margin:0;
-  background:var(--golf-bg);
-  color:var(--golf-text);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background-color:var(--background);
+  background-image:radial-gradient(
+    #1E4D32 .75px,
+    transparent .75px
+  );
+  background-size:30px 30px;
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,
+  "Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;
+  line-height:1.65;
 }
 
-button,
-input,
-select,
-textarea{
+button,input,select,textarea{
   font:inherit;
 }
 
@@ -59,1406 +85,2905 @@ button{
 }
 
 a{
+  color:var(--lightgold);
   text-decoration:none;
 }
 
-.gold-text{
-  color:var(--golf-gold);
+a:hover{
+  text-decoration:underline;
 }
 
-.gold-gradient-text{
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible{
+  outline:3px solid #FFFFFF;
+  outline-offset:4px;
+}
+
+h1,h2,h3,h4,p{
+  overflow-wrap:anywhere;
+}
+
+h1,h2,h3,h4{
+  line-height:1.25;
+}
+
+h2{
+  color:var(--lightgold);
+  font-size:clamp(27px,4vw,40px);
+  margin:0 0 12px;
+}
+
+h3{
+  color:var(--lightgold);
+  font-size:23px;
+  margin:0 0 15px;
+}
+
+p{
+  margin:10px 0;
+}
+
+input,select,textarea{
+  width:100%;
+  background:var(--dark);
+  color:#FFFFFF;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:12px 14px;
+  min-height:48px;
+}
+
+input::placeholder,
+textarea::placeholder{
+  color:#C9D8CE;
+  opacity:1;
+}
+
+select option{
+  background:#0A1F14;
+  color:#FFFFFF;
+}
+
+textarea{
+  resize:vertical;
+  min-height:110px;
+}
+
+label{
+  display:block;
+  color:#FFFFFF;
+  font-weight:700;
+  margin-bottom:7px;
+}
+
+[hidden]{
+  display:none!important;
+}
+
+.container{
+  width:min(1280px,92%);
+  margin:auto;
+}
+
+.gold-text{
+  color:var(--lightgold);
+}
+
+.gold-gradient{
+  color:var(--lightgold);
   background:linear-gradient(
     135deg,
-    #FFF099 0%,
-    #D4AF37 50%,
-    #AA771C 100%
+    #FFF099,
+    #D4AF37,
+    #E8C65B
   );
   -webkit-background-clip:text;
   background-clip:text;
   -webkit-text-fill-color:transparent;
 }
 
+.gold-button,
+.secondary-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:8px;
+  padding:12px 19px;
+  min-height:46px;
+  border-radius:9px;
+  font-weight:800;
+  transition:transform .2s,background .2s;
+}
+
 .gold-button{
   background:linear-gradient(
     135deg,
-    #D4AF37 0%,
-    #B38728 100%
+    #F4DF92,
+    #D4AF37
   );
-  color:#000;
+  color:#102015;
+  border:1px solid #F4DF92;
+}
+
+.secondary-button{
+  background:var(--accent);
+  color:#FFFFFF;
+  border:1px solid var(--gold);
+}
+
+.gold-button:hover,
+.secondary-button:hover{
+  transform:translateY(-2px);
+  text-decoration:none;
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:wait;
+  transform:none;
+}
+
+.small{
+  color:var(--muted);
+  font-size:14px;
+}
+
+.description{
+  color:var(--muted);
+  font-size:18px;
+}
+
+.eyebrow{
+  color:var(--lightgold);
   font-weight:800;
-  border:0;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-size:13px;
 }
 
-.gold-button:hover{
-  background:linear-gradient(
-    135deg,
-    #F4E8C1 0%,
-    #D4AF37 100%
-  );
+.skip-link{
+  position:fixed;
+  top:-100px;
+  left:10px;
+  background:#FFFFFF;
+  color:#000000;
+  padding:12px;
+  z-index:9999;
 }
 
-.golf-card-bg{
-  background:var(--golf-card);
+.skip-link:focus{
+  top:10px;
 }
 
-.hero-pattern{
-  background-color:var(--golf-bg);
-  background-image:
-    radial-gradient(#1E4D32 .75px,transparent .75px),
-    radial-gradient(#1E4D32 .75px,var(--golf-bg) .75px);
-  background-size:30px 30px;
-  background-position:0 0,15px 15px;
+/* HEADER */
+
+header{
+  background:#0A1F14;
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 10px 30px #00000050;
+  position:sticky;
+  top:0;
+  z-index:1000;
 }
 
-.tracking-large-text{
-  font-size:1.5rem;
-  line-height:2.25rem;
-  letter-spacing:.05em;
-  font-weight:700;
+.navigation{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:20px 0;
+  flex-wrap:wrap;
 }
 
-.mobile-menu{
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#FFFFFF;
+}
+
+.brand:hover{
+  text-decoration:none;
+}
+
+.brand-icon{
+  font-size:40px;
+}
+
+.brand-name{
+  font-size:clamp(27px,3.5vw,44px);
+  font-weight:900;
+  letter-spacing:-1.5px;
+  line-height:1.15;
+}
+
+.brand-tagline{
+  color:var(--lightgold);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-top:6px;
+}
+
+nav{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  color:#FFFFFF;
+  font-weight:750;
+  font-size:15px;
+}
+
+nav a:hover{
+  color:var(--lightgold);
+}
+
+.menu-button{
   display:none;
 }
 
-.mobile-menu.open{
+.accessibility{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  padding:12px 0;
+  flex-wrap:wrap;
+}
+
+.accessibility button{
+  background:var(--card);
+  color:#FFFFFF;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:7px 12px;
+  font-weight:700;
+  font-size:14px;
+}
+
+body.large-text{
+  font-size:21px;
+}
+
+body.large-text .small,
+body.large-text nav a,
+body.large-text .description,
+body.large-text label{
+  font-size:19px;
+}
+
+body.high-contrast{
+  --background:#000000;
+  --dark:#000000;
+  --card:#080808;
+  --accent:#151515;
+  --muted:#FFFFFF;
+  --border:#FFFFFF;
+  --lightgold:#FFDF63;
+  background-image:none;
+}
+
+body.high-contrast .hero{
+  background:#000000;
+}
+
+body.high-contrast .gold-gradient{
+  background:none;
+  -webkit-text-fill-color:#FFDF63;
+}
+
+/* HERO */
+
+.hero{
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #245639,
+      #0A1F14 55%,
+      #06120B
+    );
+  border-bottom:1px solid var(--border);
+  padding:55px 0;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-decoration{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:clamp(38px,6vw,76px);
+  font-weight:900;
+  letter-spacing:-2px;
+  margin:18px 0;
+}
+
+.hero h1 span{
   display:block;
+}
+
+.hero p{
+  color:#FFFFFF;
+  max-width:850px;
+  margin:20px auto;
+  font-size:clamp(18px,2vw,23px);
+}
+
+.hero-actions{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+
+.hero-note{
+  color:var(--lightgold);
+  font-weight:700;
+  font-size:15px;
+  margin-top:22px;
+}
+
+/* CLUBHOUSE DASHBOARD */
+
+.dashboard{
+  padding:28px 0;
+}
+
+.dashboard-panel{
+  background:var(--dark);
+  border:2px solid var(--gold);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 10px 35px #00000030;
+}
+
+.dashboard-title{
+  color:var(--lightgold);
+  font-weight:850;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.stat{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:14px;
+  font-weight:700;
+}
+
+.stat-value{
+  color:var(--lightgold);
+  font-size:36px;
+  font-weight:900;
+  line-height:1.3;
+  margin-top:5px;
+}
+
+.dashboard-bottom{
+  border-top:1px solid var(--border);
+  padding-top:18px;
+  margin-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+/* SECTIONS */
+
+.section{
+  padding:38px 0;
+}
+
+.section-heading{
+  border-bottom:2px solid var(--gold);
+  padding-bottom:16px;
+  margin-bottom:24px;
+}
+
+.section-heading p{
+  color:var(--muted);
+}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 8px 25px #00000025;
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.grid-4{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.field{
+  min-width:0;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
+}
+
+.notice{
+  background:var(--dark);
+  color:var(--muted);
+  border:1px solid var(--border);
+  border-left:4px solid var(--gold);
+  border-radius:9px;
+  padding:15px 18px;
+  margin-top:18px;
+  font-size:15px;
+}
+
+.status{
+  color:#FFFFFF;
+  margin-top:16px;
+  font-weight:650;
+  overflow-wrap:anywhere;
+}
+
+.empty{
+  background:var(--dark);
+  border:1px dashed var(--border);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  border-radius:12px;
+}
+
+.quick-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:13px;
+}
+
+.quick-card{
+  display:block;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:#FFFFFF;
+  border-radius:14px;
+  padding:20px 10px;
+  font-weight:750;
+}
+
+.quick-card:hover{
+  border-color:var(--gold);
+  text-decoration:none;
+}
+
+.quick-icon{
+  display:block;
+  font-size:31px;
+  margin-bottom:9px;
+}
+
+/* COURSE FINDER */
+
+.search-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1.5fr 1fr;
+  gap:12px;
+  align-items:end;
+}
+
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+  margin-top:20px;
+}
+
+.course-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+}
+
+.course-card:hover{
+  border-color:var(--gold);
+}
+
+.course-card h3{
+  font-size:22px;
+  color:var(--lightgold);
+  margin-bottom:10px;
+}
+
+.course-card p{
+  color:#FFFFFF;
+  font-size:16px;
+  margin:6px 0;
+}
+
+.course-card .actions{
+  margin-top:auto;
+  padding-top:15px;
+}
+
+.course-card .actions a,
+.course-card .actions button{
+  font-size:14px;
+  padding:9px 12px;
+}
+
+.badge{
+  display:inline-block;
+  align-self:flex-start;
+  color:var(--lightgold);
+  background:var(--dark);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:5px 10px;
+  font-size:13px;
+  font-weight:750;
+  margin-bottom:10px;
+}
+
+#map{
+  width:100%;
+  height:440px;
+  background:#122B1D;
+  border:2px solid var(--gold);
+  border-radius:14px;
+  margin-top:20px;
+  z-index:1;
+}
+
+.leaflet-popup-content{
+  color:#111111;
+  font-size:15px;
+}
+
+.leaflet-popup-content a{
+  color:#14532D;
+  font-weight:750;
+}
+
+.leaflet-control-attribution{
+  color:#111111;
+}
+
+.leaflet-control-attribution a{
+  color:#14532D;
+}
+
+/* WEATHER */
+
+.weather-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-top:20px;
+}
+
+.weather-card{
+  background:var(--dark);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:20px;
+  text-align:center;
+}
+
+.weather-icon{
+  font-size:32px;
+}
+
+.weather-value{
+  font-size:30px;
+  color:var(--lightgold);
+  font-weight:850;
+  line-height:1.4;
+}
+
+.forecast-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:10px;
+  margin-top:20px;
+}
+
+.forecast-card{
+  background:var(--dark);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px 8px;
+  text-align:center;
+}
+
+.forecast-card strong{
+  color:var(--lightgold);
+}
+
+/* MIXERS AND SOCIAL EVENTS */
+
+.invitation-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+
+.invitation-preview{
+  background:linear-gradient(
+    145deg,
+    #183D27,
+    #0A1F14
+  );
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+}
+
+.invitation-brand{
+  font-size:28px;
+  font-weight:900;
+  color:var(--lightgold);
+}
+
+.invitation-preview textarea{
+  text-align:left;
+  background:var(--dark);
+  min-height:290px;
+  margin-top:15px;
+  color:#FFFFFF;
+}
+
+.invitation-preview h3{
+  color:var(--lightgold);
+  margin:15px 0;
+}
+
+.event-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+}
+
+.event-card h3{
+  font-size:22px;
+}
+
+.event-card pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#FFFFFF;
+  font-family:inherit;
+  font-size:15px;
+}
+
+/* SCORECARD */
+
+.table-wrap{
+  overflow-x:auto;
+  margin-top:20px;
+  border:1px solid var(--border);
+  border-radius:10px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:500px;
+}
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid var(--border);
+  text-align:center;
+}
+
+th{
+  background:var(--dark);
+  color:var(--lightgold);
+}
+
+td{
+  background:var(--card);
+  color:#FFFFFF;
+}
+
+td input{
+  width:70px;
+  min-height:42px;
+  padding:6px;
+  text-align:center;
+}
+
+.score-total{
+  font-size:20px;
+  font-weight:850;
+  color:var(--lightgold);
+}
+
+.player-names{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+
+.history-card{
+  background:var(--dark);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+}
+
+.history-card h3{
+  font-size:20px;
+}
+
+/* HANDICAP */
+
+.calculation-result{
+  color:var(--lightgold);
+  font-size:38px;
+  font-weight:900;
+  padding:18px 0;
+}
+
+.handicap-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr auto;
+  gap:10px;
+  align-items:end;
+  margin-top:12px;
+}
+
+/* RESOURCES */
+
+.resource-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  color:#FFFFFF;
+}
+
+.resource-card:hover{
+  border-color:var(--gold);
+}
+
+.resource-card h3{
+  font-size:22px;
+}
+
+.resource-card p{
+  color:var(--muted);
+  margin-bottom:20px;
+}
+
+.resource-card .gold-button{
+  margin-top:auto;
+  align-self:flex-start;
+}
+
+.resource-icon{
+  font-size:35px;
+  margin-bottom:13px;
+}
+
+.contact-panel{
+  background:linear-gradient(
+    145deg,
+    #183D27,
+    #0A1F14
+  );
+  border:2px solid var(--gold);
+  border-radius:20px;
+  text-align:center;
+  padding:40px 25px;
+}
+
+.contact-panel h2{
+  font-size:clamp(30px,4vw,45px);
+}
+
+/* FOOTER */
+
+footer{
+  background:var(--dark);
+  border-top:2px solid var(--gold);
+  padding:40px 0 25px;
+  margin-top:35px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+
+.footer-grid a{
+  display:block;
+  color:#FFFFFF;
+  margin:8px 0;
+}
+
+.footer-bottom{
+  border-top:1px solid var(--border);
+  margin-top:25px;
+  padding-top:20px;
+  color:var(--muted);
+  font-size:14px;
+}
+
+.text-button{
+  background:none;
+  border:0;
+  color:var(--lightgold);
+  padding:8px 12px;
+  font-weight:700;
+}
+
+dialog{
+  background:var(--dark);
+  color:#FFFFFF;
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:28px;
+  width:min(750px,92%);
+  max-height:85vh;
+  overflow:auto;
+}
+
+dialog::backdrop{
+  background:#000000D9;
 }
 
 .toast{
   position:fixed;
-  right:20px;
   bottom:20px;
-  z-index:1000;
-  max-width:380px;
+  right:20px;
+  max-width:min(420px,90%);
+  z-index:5000;
   background:#122B1D;
-  color:#fff;
-  border:2px solid var(--golf-gold);
+  color:#FFFFFF;
+  border:2px solid var(--gold);
   border-radius:12px;
-  padding:14px 18px;
-  box-shadow:0 15px 40px rgba(0,0,0,.4);
-  transform:translateY(120px);
-  opacity:0;
-  transition:.25s ease;
-  pointer-events:none;
+  padding:15px 20px;
+  box-shadow:0 12px 35px #00000080;
 }
 
-.toast.show{
-  transform:translateY(0);
-  opacity:1;
-}
+/* MOBILE */
 
-.modal{
-  position:fixed;
-  inset:0;
-  z-index:900;
-  background:rgba(0,0,0,.82);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  overflow-y:auto;
-}
+@media(max-width:1050px){
 
-.modal.open{
-  display:flex;
-}
-
-.modal-card{
-  width:min(850px,100%);
-  max-height:90vh;
-  overflow-y:auto;
-  background:#0A1F14;
-  border:2px solid var(--golf-gold);
-  border-radius:18px;
-  padding:28px;
-  box-shadow:0 30px 80px rgba(0,0,0,.6);
-}
-
-.modal-card h2{
-  margin-top:0;
-}
-
-.modal-card p,
-.modal-card li{
-  color:#d1d5db;
-  line-height:1.65;
-}
-
-.close-modal{
-  float:right;
-  border:0;
-  background:transparent;
-  color:#aaa;
-  font-size:30px;
-}
-
-.empty-state{
-  border:2px dashed #1E4D32;
-  background:#0A1F14;
-  padding:30px;
-  border-radius:14px;
-  text-align:center;
-  color:#9ca3af;
-}
-
-.badge{
-  display:inline-flex;
-  align-items:center;
-  padding:5px 9px;
-  border-radius:999px;
-  background:#1E4D32;
-  color:#D4AF37;
-  font-size:11px;
-  font-weight:800;
-}
-
-.status-badge{
-  padding:5px 9px;
-  border-radius:999px;
-  font-size:11px;
-  font-weight:800;
-}
-
-.status-open{
-  background:#14532d;
-  color:#86efac;
-}
-
-.status-full{
-  background:#7f1d1d;
-  color:#fecaca;
-}
-
-@media(min-width:768px){
-  .tracking-large-text{
-    font-size:2rem;
-    line-height:2.75rem;
-  }
-}
-
-@media(max-width:767px){
-
-  .desktop-nav{
-    display:none !important;
+  .navigation{
+    justify-content:center;
   }
 
-  .mobile-menu{
-    border-top:1px solid #1E4D32;
-    padding:12px 20px 20px;
+  nav{
+    justify-content:center;
   }
 
-  .mobile-menu a{
-    display:block;
-    padding:11px 5px;
-    color:#fff;
-    font-weight:700;
+  .quick-grid{
+    grid-template-columns:repeat(4,1fr);
   }
 
-  .mobile-menu a:hover{
-    color:#D4AF37;
+  .search-grid{
+    grid-template-columns:repeat(2,1fr);
   }
 
-  .mobile-toggle{
-    display:block !important;
+  .forecast-grid{
+    grid-template-columns:repeat(4,1fr);
   }
+
 }
 
-@media(min-width:768px){
-  .mobile-toggle{
-    display:none !important;
+@media(max-width:760px){
+
+  html{
+    scroll-padding-top:95px;
   }
+
+  .navigation{
+    justify-content:space-between;
+    padding:14px 0;
+  }
+
+  .brand-icon{
+    font-size:30px;
+  }
+
+  .brand-name{
+    font-size:27px;
+  }
+
+  .brand-tagline{
+    font-size:9px;
+    letter-spacing:.6px;
+  }
+
+  .menu-button{
+    display:inline-flex;
+  }
+
+  nav{
+    display:none;
+    width:100%;
+    padding:10px 0;
+  }
+
+  nav.open{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .hero{
+    padding:38px 0;
+  }
+
+  .hero h1{
+    letter-spacing:-1px;
+  }
+
+  .grid-3,
+  .grid-4,
+  .course-grid,
+  .weather-grid,
+  .stats-grid,
+  .player-names{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .invitation-layout,
+  .footer-grid{
+    grid-template-columns:1fr;
+  }
+
+  .quick-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .section{
+    padding:27px 0;
+  }
+
+  .panel{
+    padding:18px;
+  }
+
+  #map{
+    height:350px;
+  }
+
+  .forecast-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
 }
+
+@media(max-width:450px){
+
+  .grid-2,
+  .grid-3,
+  .course-grid,
+  .search-grid{
+    grid-template-columns:1fr;
+  }
+
+  .quick-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .brand-name{
+    font-size:23px;
+  }
+
+  .brand-icon{
+    display:none;
+  }
+
+  .brand-tagline{
+    max-width:220px;
+  }
+
+  .handicap-row{
+    grid-template-columns:1fr 1fr;
+  }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+  *{
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+
+}
+
 </style>
 </head>
 
-<body class="min-h-screen hero-pattern">
+<body>
 
-<!-- HEADER -->
-<header class="bg-[#0A1F14] text-white shadow-2xl border-b-2 border-[#D4AF37] sticky top-0 z-50">
+<a class="skip-link" href="#main">
+Skip to main content
+</a>
 
-  <div class="max-w-7xl mx-auto px-5 py-5 flex items-center justify-between gap-5">
+<header>
 
-    <a href="#" class="flex items-center gap-3" aria-label="GolfMixer.com home">
+<div class="container navigation">
 
-      <span class="text-4xl" aria-hidden="true">⛳</span>
+<a href="#" class="brand">
 
-      <div>
-        <div class="text-3xl md:text-5xl font-extrabold tracking-tight">
-          Golf<span class="gold-gradient-text">Mixer</span>.com
-        </div>
+<span class="brand-icon" aria-hidden="true">⛳</span>
 
-        <div class="text-xs md:text-sm font-semibold tracking-widest uppercase text-[#D4AF37] mt-1">
-          The Gold Standard for the Golf Community
-        </div>
-      </div>
+<div>
 
-    </a>
+<div class="brand-name">
+Golf<span class="gold-gradient">Mixer</span>.com
+</div>
 
-    <nav class="desktop-nav flex flex-wrap items-center justify-center gap-3 md:gap-5 text-sm md:text-base font-bold"
-         aria-label="Main Navigation">
+<div class="brand-tagline">
+The Gold Standard for the Golf Community
+</div>
 
-      <a href="#directory" class="hover:text-[#D4AF37] py-2 px-2">Courses</a>
-      <a href="#mixers" class="hover:text-[#D4AF37] py-2 px-2">Mixers</a>
-      <a href="#clubhouse" class="hover:text-[#D4AF37] py-2 px-2">19th Hole</a>
-      <a href="#profiles" class="hover:text-[#D4AF37] py-2 px-2">Profiles</a>
-      <a href="#news" class="hover:text-[#D4AF37] py-2 px-2">Golf News</a>
+</div>
 
-    </nav>
+</a>
 
-    <button
-      class="mobile-toggle hidden border border-[#D4AF37] rounded-lg px-3 py-2 text-[#D4AF37]"
-      onclick="toggleMobileMenu()"
-      aria-label="Open navigation menu">
-      ☰
-    </button>
+<button class="secondary-button menu-button"
+id="menuButton"
+aria-expanded="false"
+aria-controls="navigation">
+☰ Menu
+</button>
 
-  </div>
+<nav id="navigation" aria-label="Main navigation">
 
-  <div id="mobile-menu" class="mobile-menu">
-    <a href="#directory" onclick="closeMobileMenu()">Course Finder</a>
-    <a href="#mixers" onclick="closeMobileMenu()">Golf Mixers</a>
-    <a href="#clubhouse" onclick="closeMobileMenu()">19th Hole</a>
-    <a href="#profiles" onclick="closeMobileMenu()">Golfer Profiles</a>
-    <a href="#news" onclick="closeMobileMenu()">Golf News</a>
-  </div>
+<a href="#directory">Courses</a>
+<a href="#mixers">Mixers</a>
+<a href="#clubhouse">19th Hole</a>
+<a href="#weather">Weather</a>
+<a href="#scorecard">Scorecards</a>
+<a href="#news">Golf News</a>
+<a href="#contact">Contact</a>
+
+</nav>
+
+</div>
 
 </header>
 
+<div class="container accessibility">
 
-<!-- ACTIVITY / SITE INFO -->
-<section class="bg-[#0D2619] border-b border-[#1E4D32] py-5 px-5">
+<button id="largeTextButton" aria-pressed="false">
+A+ Large Text
+</button>
 
-  <div class="max-w-7xl mx-auto">
+<button id="contrastButton" aria-pressed="false">
+High Contrast
+</button>
 
-    <div class="flex items-center gap-3 mb-3">
-      <span class="relative flex h-3 w-3">
-        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
-        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#D4AF37]"></span>
-      </span>
+</div>
 
-      <h2 class="text-lg md:text-xl font-bold uppercase tracking-wider text-[#D4AF37]">
-        GolfMixer Clubhouse
-      </h2>
-    </div>
+<main id="main">
 
-    <div class="bg-[#0A1F14] border-2 border-[#D4AF37] rounded-xl p-5 shadow-lg">
+<section class="hero">
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<svg class="hero-decoration"
+viewBox="0 0 1400 500"
+preserveAspectRatio="xMidYMid slice"
+aria-hidden="true">
 
-        <div>
-          <p class="text-xs uppercase font-bold text-gray-400 tracking-wider">
-            Golf Courses
-          </p>
+<g fill="none" stroke="#D4AF37" stroke-width="1.5">
 
-          <p id="course-count" class="tracking-large-text text-white">
-            0
-          </p>
-        </div>
+<path d="M-100 500 Q250 50 700 400 T1500 150"/>
+<path d="M-100 450 Q250 0 700 350 T1500 100"/>
+<path d="M-100 400 Q250 -50 700 300 T1500 50"/>
+<path d="M-100 550 Q250 100 700 450 T1500 200"/>
+<path d="M-100 600 Q250 150 700 500 T1500 250"/>
 
-        <div>
-          <p class="text-xs uppercase font-bold text-gray-400 tracking-wider">
-            Golf Mixers
-          </p>
+</g>
 
-          <p id="mixer-count" class="tracking-large-text text-green-400">
-            0
-          </p>
-        </div>
+<circle cx="1100" cy="150" r="80"
+fill="none" stroke="#D4AF37"/>
 
-        <div>
-          <p class="text-xs uppercase font-bold text-gray-400 tracking-wider">
-            Local Profiles
-          </p>
+<circle cx="1100" cy="150" r="100"
+fill="none" stroke="#D4AF37"/>
 
-          <p id="profile-count" class="tracking-large-text gold-text">
-            0
-          </p>
-        </div>
+</svg>
 
-      </div>
+<div class="container hero-content">
 
-      <div class="mt-5 pt-4 border-t border-[#1E4D32]">
+<div class="eyebrow">
+Welcome to the Clubhouse
+</div>
 
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+<h1>
 
-          <div>
-            <p class="text-xs uppercase font-bold text-gray-400 tracking-wider">
-              Your Location
-            </p>
+<span>Find a Course.</span>
 
-            <p id="visitor-location" class="font-bold text-white">
-              Location is only accessed when you request GPS search.
-            </p>
-          </div>
+<span>Find a Foursome.</span>
 
-          <button
-            onclick="useGPSLocation()"
-            class="gold-button px-5 py-2.5 rounded-lg shadow-md">
-            📍 Find Courses Near Me
-          </button>
+<span class="gold-gradient">
+Find Your Community.
+</span>
 
-        </div>
+</h1>
 
-      </div>
+<p>
+Your destination for golf courses, golf mixers,
+clubhouse gatherings, weather, scorecards,
+shopping and everything golf.
+</p>
 
-    </div>
+<div class="hero-actions">
 
-  </div>
+<a class="gold-button" href="#directory">
+⛳ Find Golf Courses
+</a>
 
-</section>
+<a class="secondary-button" href="#mixers">
+👥 Create a Golf Mixer
+</a>
 
+</div>
 
-<main class="max-w-7xl mx-auto px-5 py-10 space-y-16">
+<div class="hero-note">
+Free to use · No registration required
+</div>
 
-
-<!-- COURSE DIRECTORY -->
-<section id="directory" class="space-y-6">
-
-  <div class="border-b-2 border-[#D4AF37] pb-3 flex flex-col md:flex-row justify-between items-start md:items-end gap-3">
-
-    <div>
-      <h2 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">
-        Top Golf Courses & Country Clubs
-      </h2>
-
-      <p class="text-lg text-gray-300 mt-1">
-        Search by ZIP, state, course name, or use your current location.
-      </p>
-    </div>
-
-  </div>
-
-
-  <div class="golf-card-bg p-5 rounded-xl border-2 border-[#1E4D32] shadow-xl">
-
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-
-      <input
-        type="text"
-        id="course-search"
-        placeholder="Course name or city"
-        class="px-4 py-3 text-lg bg-[#0A1F14] text-white border-2 border-[#1E4D32] rounded-lg focus:border-[#D4AF37] outline-none"
-        oninput="searchCourses()">
-
-      <input
-        type="text"
-        id="zip-input"
-        maxlength="5"
-        inputmode="numeric"
-        placeholder="5-Digit ZIP Code"
-        class="px-4 py-3 text-lg bg-[#0A1F14] text-white border-2 border-[#1E4D32] rounded-lg focus:border-[#D4AF37] outline-none"
-        oninput="searchCourses()">
-
-      <select
-        id="state-input"
-        onchange="searchCourses()"
-        class="px-4 py-3 text-lg bg-[#0A1F14] text-white border-2 border-[#1E4D32] rounded-lg focus:border-[#D4AF37] outline-none">
-
-        <option value="">All States</option>
-        <option value="VA">Virginia</option>
-        <option value="FL">Florida</option>
-        <option value="CA">California</option>
-        <option value="NC">North Carolina</option>
-        <option value="SC">South Carolina</option>
-
-      </select>
-
-      <button
-        onclick="resetCourseSearch()"
-        class="gold-button text-lg px-6 py-3 rounded-lg">
-        Reset Search
-      </button>
-
-    </div>
-
-    <div class="mt-4 flex flex-wrap gap-3">
-
-      <button
-        onclick="useGPSLocation()"
-        class="border border-[#D4AF37] text-[#D4AF37] px-4 py-2 rounded-lg font-bold">
-        📍 Use My GPS
-      </button>
-
-      <button
-        onclick="showAllCourses()"
-        class="border border-[#1E4D32] text-gray-200 px-4 py-2 rounded-lg font-bold">
-        Show All
-      </button>
-
-    </div>
-
-    <p id="search-status" class="text-sm font-semibold text-gray-400 mt-4">
-      Showing featured courses.
-    </p>
-
-  </div>
-
-
-  <div
-    id="course-results"
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-  </div>
+</div>
 
 </section>
 
+<section class="dashboard">
 
-<!-- PROFILES -->
-<section id="profiles" class="space-y-6">
+<div class="container dashboard-panel">
 
-  <div class="border-b-2 border-[#D4AF37] pb-3">
+<div class="dashboard-title">
+⛳ GolfMixer Clubhouse
+</div>
 
-    <h2 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">
-      Golfer Profiles & Directory
-    </h2>
+<div class="stats-grid">
 
-    <p class="text-lg text-gray-300 mt-1">
-      Create a local golfer profile and connect with other GolfMixer members.
-    </p>
+<div class="stat">
+<div class="stat-label">Courses Found</div>
+<div class="stat-value" id="courseCount">0</div>
+</div>
 
-  </div>
+<div class="stat">
+<div class="stat-label">My Saved Invitations</div>
+<div class="stat-value" id="eventCount">0</div>
+</div>
 
+<div class="stat">
+<div class="stat-label">My Saved Rounds</div>
+<div class="stat-value" id="roundCount">0</div>
+</div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<div class="stat">
+<div class="stat-label">My Favorite Courses</div>
+<div class="stat-value" id="favoriteCount">0</div>
+</div>
 
-    <div class="golf-card-bg border-2 border-[#1E4D32] p-6 rounded-xl shadow-xl">
+</div>
 
-      <h3 class="text-2xl font-bold gold-text mb-4 border-b border-[#1E4D32] pb-2">
-        Create Your Golfer Profile
-      </h3>
+<div class="dashboard-bottom">
 
-      <form id="profile-form" onsubmit="createGolferProfile(event)" class="space-y-4">
+<div>
 
-        <div>
-          <label for="prof-name" class="block text-sm font-bold text-gray-300 mb-1">
-            Display Name
-          </label>
+<strong>Your Location</strong>
 
-          <input
-            type="text"
-            id="prof-name"
-            maxlength="60"
-            required
-            placeholder="Your name"
-            class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg outline-none">
-        </div>
+<p id="visitorLocation" class="small">
+Use GPS or enter a city or ZIP code.
+</p>
 
+</div>
 
-        <div>
-          <label for="prof-handicap" class="block text-sm font-bold text-gray-300 mb-1">
-            Handicap / Skill Level
-          </label>
+<button class="gold-button" id="dashboardGPS">
+📍 Find Courses Near Me
+</button>
 
-          <input
-            type="text"
-            id="prof-handicap"
-            maxlength="30"
-            required
-            placeholder="12.4 or Casual Player"
-            class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg outline-none">
-        </div>
+</div>
 
-
-        <div>
-          <label for="prof-course" class="block text-sm font-bold text-gray-300 mb-1">
-            Home Golf Course
-          </label>
-
-          <input
-            type="text"
-            id="prof-course"
-            maxlength="100"
-            required
-            placeholder="Home course or club"
-            class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg outline-none">
-        </div>
-
-
-        <div>
-          <label for="prof-location" class="block text-sm font-bold text-gray-300 mb-1">
-            City & State
-          </label>
-
-          <input
-            type="text"
-            id="prof-location"
-            maxlength="100"
-            required
-            placeholder="Williamsburg, VA"
-            class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg outline-none">
-        </div>
-
-
-        <div>
-          <label for="prof-photo" class="block text-sm font-bold text-gray-300 mb-1">
-            Profile Photo
-          </label>
-
-          <input
-            type="file"
-            id="prof-photo"
-            accept="image/jpeg,image/png,image/webp"
-            class="w-full p-2 bg-[#0A1F14] text-gray-300 border border-[#1E4D32] rounded-lg">
-        </div>
-
-
-        <div>
-          <label for="prof-bio" class="block text-sm font-bold text-gray-300 mb-1">
-            Short Golf Bio
-          </label>
-
-          <textarea
-            id="prof-bio"
-            rows="3"
-            maxlength="300"
-            placeholder="Tell other golfers about your game..."
-            class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg outline-none"></textarea>
-        </div>
-
-
-        <button
-          type="submit"
-          class="w-full gold-button py-3 rounded-lg">
-          Save My Golfer Profile
-        </button>
-
-      </form>
-
-    </div>
-
-
-    <div class="lg:col-span-2 space-y-4">
-
-      <div class="flex flex-col sm:flex-row justify-between gap-3">
-
-        <h3 class="text-2xl font-bold text-white">
-          GolfMixer Members
-        </h3>
-
-        <input
-          id="profile-search"
-          oninput="renderProfiles()"
-          placeholder="Search golfers..."
-          class="bg-[#0A1F14] border border-[#1E4D32] rounded-lg px-3 py-2 text-white">
-
-      </div>
-
-      <div
-        id="profiles-list"
-        class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      </div>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
 
+<section class="section">
 
-<!-- 19TH HOLE -->
-<section id="clubhouse" class="space-y-6">
+<div class="container">
 
-  <div class="border-b-2 border-[#D4AF37] pb-3">
+<div class="quick-grid">
 
-    <h2 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">
-      The 19th Hole: Clubhouse Social Lounge
-    </h2>
+<a class="quick-card" href="#directory">
+<span class="quick-icon">⛳</span>
+Find Courses
+</a>
 
-    <p class="text-lg text-gray-300 mt-1">
-      Post social plans, dinners, drinks, watch parties and clubhouse gatherings.
-    </p>
+<a class="quick-card" href="#mixers">
+<span class="quick-icon">👥</span>
+Golf Mixers
+</a>
 
-  </div>
+<a class="quick-card" href="#clubhouse">
+<span class="quick-icon">🍽️</span>
+19th Hole
+</a>
 
+<a class="quick-card" href="#weather">
+<span class="quick-icon">🌤️</span>
+Golf Weather
+</a>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<a class="quick-card" href="#scorecard">
+<span class="quick-icon">📋</span>
+Scorecards
+</a>
 
-    <div class="golf-card-bg border-2 border-[#1E4D32] p-6 rounded-xl shadow-xl">
+<a class="quick-card" href="#teetimes">
+<span class="quick-icon">🕒</span>
+Tee Times
+</a>
 
-      <h3 class="text-2xl font-bold gold-text mb-4 border-b border-[#1E4D32] pb-2">
-        Create Social Event
-      </h3>
+<a class="quick-card" href="#handicap">
+<span class="quick-icon">🧮</span>
+Handicap
+</a>
 
-      <form id="social-form" onsubmit="createSocialPost(event)" class="space-y-4">
+<a class="quick-card" href="#shopping">
+<span class="quick-icon">🛍️</span>
+Golf Shopping
+</a>
 
-        <input
-          id="social-author"
-          required
-          maxlength="60"
-          placeholder="Your name"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<a class="quick-card" href="#news">
+<span class="quick-icon">📰</span>
+Golf News
+</a>
 
-        <input
-          id="social-club"
-          required
-          maxlength="120"
-          placeholder="Clubhouse / Venue"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<a class="quick-card" href="#favorites">
+<span class="quick-icon">⭐</span>
+Favorites
+</a>
 
-        <select
-          id="social-activity"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<a class="quick-card" href="#statistics">
+<span class="quick-icon">🏆</span>
+My Statistics
+</a>
 
-          <option>Post-Round Drinks & Cocktail Hour</option>
-          <option>Clubhouse Dinner & Patio Social</option>
-          <option>Charity Scramble Banquet</option>
-          <option>Golf Trivia & Watch Party</option>
-          <option>Other Golf Social</option>
+<a class="quick-card" href="#contact">
+<span class="quick-icon">✉️</span>
+Contact Us
+</a>
 
-        </select>
+</div>
 
-        <input
-          id="social-date"
-          type="datetime-local"
-          required
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
-
-        <textarea
-          id="social-desc"
-          rows="4"
-          maxlength="500"
-          required
-          placeholder="Details about the gathering..."
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg"></textarea>
-
-        <button
-          type="submit"
-          class="w-full gold-button py-3 rounded-lg">
-          Post to 19th Hole
-        </button>
-
-      </form>
-
-    </div>
-
-
-    <div class="lg:col-span-2 space-y-4">
-
-      <div class="flex justify-between items-center gap-3">
-        <h3 class="text-2xl font-bold text-white">
-          Upcoming Clubhouse Socials
-        </h3>
-
-        <button
-          onclick="clearExpiredSocials()"
-          class="text-xs border border-[#1E4D32] px-3 py-2 rounded-lg">
-          Remove Expired
-        </button>
-      </div>
-
-      <div id="social-feed" class="space-y-4"></div>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
 
+<!-- GOLF COURSE FINDER -->
 
-<!-- MIXERS -->
-<section id="mixers" class="space-y-6">
+<section class="section" id="directory">
 
-  <div class="border-b-2 border-[#D4AF37] pb-3">
+<div class="container">
 
-    <h2 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">
-      Golf Mixers & Group Matches
-    </h2>
+<div class="section-heading">
 
-    <p class="text-lg text-gray-300 mt-1">
-      Organize foursomes, scrambles, nine-hole groups and casual matches.
-    </p>
+<div class="eyebrow">
+Discover Your Next Round
+</div>
 
-  </div>
+<h2>Golf Courses & Country Clubs</h2>
 
+<p>
+Search mapped golf courses throughout the United States.
+Use GPS, city or ZIP code.
+</p>
 
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+</div>
 
-    <div class="golf-card-bg border-2 border-[#1E4D32] p-6 rounded-xl shadow-xl">
+<div class="panel">
 
-      <h3 class="text-2xl font-bold gold-text mb-4 border-b border-[#1E4D32] pb-2">
-        Schedule a Golf Mixer
-      </h3>
+<form id="courseForm">
 
-      <form id="mixer-form" onsubmit="createMixer(event)" class="space-y-4">
+<div class="search-grid">
 
-        <input
-          id="host-name"
-          required
-          maxlength="60"
-          placeholder="Host name"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<div class="field">
 
-        <input
-          id="mixer-course"
-          required
-          maxlength="120"
-          placeholder="Golf course"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<label for="cityInput">City or town</label>
 
-        <select
-          id="mixer-type"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<input id="cityInput"
+placeholder="Example: Williamsburg"
+maxlength="100">
 
-          <option>Casual 4-Some Match</option>
-          <option>Weekend Scramble</option>
-          <option>9-Hole Afternoon Group</option>
-          <option>18-Hole Group</option>
-          <option>Practice / Range Meetup</option>
+</div>
 
-        </select>
+<div class="field">
 
-        <input
-          id="mixer-date"
-          type="datetime-local"
-          required
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<label for="zipInput">ZIP code</label>
 
-        <select
-          id="mixer-spots"
-          class="w-full p-3 bg-[#0A1F14] text-white border border-[#1E4D32] rounded-lg">
+<input id="zipInput"
+placeholder="23188"
+maxlength="5"
+inputmode="numeric"
+pattern="[0-9]{5}">
 
-          <option value="2">2 Players</option>
-          <option value="3">3 Players</option>
-          <option value="4" selected>4 Players</option>
-          <option value="8">8 Players</option>
-          <option value="12">12 Players</option>
+</div>
 
-        </select>
+<div class="field">
 
-        <button
-          type="submit"
-          class="w-full gold-button py-3 rounded-lg">
-          Publish Golf Mixer
-        </button>
+<label for="stateInput">State</label>
 
-      </form>
+<select id="stateInput">
 
-    </div>
+<option value="">Select state</option>
 
+</select>
 
-    <div class="lg:col-span-2 space-y-4">
+</div>
 
-      <div class="flex flex-col sm:flex-row justify-between gap-3">
+<div class="field">
 
-        <h3 class="text-2xl font-bold text-white">
-          Available Golf Mixers
-        </h3>
+<label for="radiusInput">Search radius</label>
 
-        <select
-          id="mixer-filter"
-          onchange="renderMixers()"
-          class="bg-[#0A1F14] border border-[#1E4D32] rounded-lg px-3 py-2 text-white">
+<select id="radiusInput">
 
-          <option value="all">All Mixers</option>
-          <option value="open">Open Spots</option>
-          <option value="full">Full Groups</option>
+<option value="10">10 miles</option>
+<option value="25" selected>25 miles</option>
+<option value="50">50 miles</option>
+<option value="100">100 miles</option>
 
-        </select>
+</select>
 
-      </div>
+</div>
 
-      <div id="mixers-list" class="space-y-4"></div>
+</div>
 
-    </div>
+<div class="actions">
 
-  </div>
+<button class="gold-button" type="submit"
+id="courseSearchButton">
+🔍 Find Golf Courses
+</button>
+
+<button class="secondary-button"
+type="button" id="gpsButton">
+📍 Use My GPS
+</button>
+
+<button class="secondary-button"
+type="button" id="resetButton">
+Reset Search
+</button>
+
+</div>
+
+</form>
+
+<div id="courseStatus" class="status"
+role="status" aria-live="polite">
+Enter a location to discover golf courses.
+</div>
+
+<div class="notice">
+Course information comes from OpenStreetMap.
+Coverage, addresses, telephone numbers and websites
+depend on available map records. Distances are
+straight-line estimates, not driving distances.
+</div>
+
+</div>
+
+<div id="map" aria-label="Interactive golf course map"></div>
+
+<div class="panel" style="margin-top:20px">
+
+<div class="grid-2">
+
+<div class="field">
+
+<label for="courseFilter">
+Filter courses by name
+</label>
+
+<input id="courseFilter"
+placeholder="Enter golf course name">
+
+</div>
+
+<div class="field">
+
+<label for="accessFilter">
+Course access
+</label>
+
+<select id="accessFilter">
+
+<option value="all">All courses</option>
+<option value="public">Marked public</option>
+<option value="private">Marked private</option>
+<option value="unknown">Access not specified</option>
+
+</select>
+
+</div>
+
+</div>
+
+<p class="small">
+Access filters use available map tags only.
+Confirm public access directly with each course.
+</p>
+
+</div>
+
+<div class="course-grid" id="courseResults"></div>
+
+<div class="actions" style="justify-content:center">
+
+<button class="secondary-button"
+id="moreCoursesButton" hidden>
+Show More Courses
+</button>
+
+</div>
+
+</div>
 
 </section>
 
+<!-- GOLF MIXERS -->
+
+<section class="section" id="mixers">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="eyebrow">
+Find Your Foursome
+</div>
+
+<h2>Golf Mixers</h2>
+
+<p>
+Create a golf invitation and share it with
+friends, family, golf groups or fellow golfers.
+</p>
+
+</div>
+
+<div class="invitation-layout">
+
+<div class="panel">
+
+<h3>Create a Golf Mixer</h3>
+
+<form id="mixerForm">
+
+<div class="field">
+
+<label for="mixerTitle">Event title</label>
+
+<input id="mixerTitle"
+placeholder="Saturday Morning Foursome"
+maxlength="100" required>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+
+<label for="mixerCourse">Golf course</label>
+
+<input id="mixerCourse"
+placeholder="Name of golf course"
+maxlength="150" required>
+
+</div>
+
+<div class="grid-2" style="margin-top:15px">
+
+<div class="field">
+
+<label for="mixerDate">Date</label>
+
+<input id="mixerDate" type="date" required>
+
+</div>
+
+<div class="field">
+
+<label for="mixerTime">Tee time</label>
+
+<input id="mixerTime" type="time" required>
+
+</div>
+
+<div class="field">
+
+<label for="mixerFormat">Golf format</label>
+
+<select id="mixerFormat">
+
+<option>18 Holes</option>
+<option>9 Holes</option>
+<option>Scramble</option>
+<option>Best Ball</option>
+<option>Driving Range</option>
+<option>Putting Practice</option>
+<option>Golf Tournament</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="mixerPlayers">Group size</label>
+
+<select id="mixerPlayers">
+
+<option>2</option>
+<option>3</option>
+<option selected>4</option>
+<option>8</option>
+<option>12</option>
+<option>16</option>
+<option>20</option>
+<option>24</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="mixerSkill">Skill level</label>
+
+<select id="mixerSkill">
+
+<option>All Skill Levels</option>
+<option>Beginners Welcome</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option>Competitive</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="mixerHost">Host name</label>
+
+<input id="mixerHost"
+placeholder="Optional"
+maxlength="80">
+
+</div>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+
+<label for="mixerNotes">Additional information</label>
+
+<textarea id="mixerNotes"
+maxlength="1000"
+placeholder="Estimated costs, meeting location or other details"></textarea>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" type="submit">
+Create Golf Invitation
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="invitation-preview">
+
+<div style="font-size:45px">⛳</div>
+
+<div class="invitation-brand">
+GolfMixer.com
+</div>
+
+<div class="small">
+The Gold Standard for the Golf Community
+</div>
+
+<h3>Your Golf Invitation</h3>
+
+<textarea id="mixerPreview"
+aria-label="Golf invitation preview"
+readonly>Complete the invitation form to create your personalized Golf Mixer.</textarea>
+
+<div class="actions" style="justify-content:center">
+
+<button class="gold-button"
+id="copyMixerButton" disabled>
+Copy Invitation
+</button>
+
+<button class="secondary-button"
+id="shareMixerButton" disabled>
+Share Invitation
+</button>
+
+<button class="secondary-button"
+id="emailMixerButton" disabled>
+Email Invitation
+</button>
+
+</div>
+
+<p class="small">
+Invitations are shared by you. GolfMixer.com
+does not automatically publish events,
+reserve tee times or confirm attendance.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- THE 19TH HOLE -->
+
+<section class="section" id="clubhouse">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="eyebrow">
+Beyond the Fairway
+</div>
+
+<h2>The 19th Hole</h2>
+
+<p>
+Organize clubhouse lunches, dinners, social gatherings
+and golf-related activities.
+</p>
+
+</div>
+
+<div class="invitation-layout">
+
+<div class="panel">
+
+<h3>Create a Clubhouse Gathering</h3>
+
+<form id="socialForm">
+
+<div class="field">
+
+<label for="socialTitle">Event name</label>
+
+<input id="socialTitle"
+placeholder="Friday Clubhouse Dinner"
+maxlength="100" required>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+
+<label for="socialVenue">Clubhouse or venue</label>
+
+<input id="socialVenue"
+placeholder="Name and location"
+maxlength="150" required>
+
+</div>
+
+<div class="grid-2" style="margin-top:15px">
+
+<div class="field">
+
+<label for="socialDate">Date</label>
+
+<input id="socialDate" type="date" required>
+
+</div>
+
+<div class="field">
+
+<label for="socialTime">Time</label>
+
+<input id="socialTime" type="time" required>
+
+</div>
+
+<div class="field">
+
+<label for="socialType">Activity</label>
+
+<select id="socialType">
+
+<option>Clubhouse Lunch</option>
+<option>Clubhouse Dinner</option>
+<option>Golf Social</option>
+<option>Golf Watch Party</option>
+<option>Charity Event</option>
+<option>Networking Event</option>
+<option>Other Gathering</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="socialHost">Host name</label>
+
+<input id="socialHost"
+placeholder="Optional"
+maxlength="80">
+
+</div>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+
+<label for="socialNotes">Event details</label>
+
+<textarea id="socialNotes"
+maxlength="1000"
+placeholder="Tell your guests about the gathering"></textarea>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" type="submit">
+Create Social Invitation
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="invitation-preview">
+
+<div style="font-size:45px">🍽️</div>
+
+<div class="invitation-brand">
+The 19th Hole
+</div>
+
+<div class="small">
+A GolfMixer.com Experience
+</div>
+
+<h3>Your Social Invitation</h3>
+
+<textarea id="socialPreview"
+aria-label="Social invitation preview"
+readonly>Complete the form to create a clubhouse gathering invitation.</textarea>
+
+<div class="actions" style="justify-content:center">
+
+<button class="gold-button"
+id="copySocialButton" disabled>
+Copy Invitation
+</button>
+
+<button class="secondary-button"
+id="shareSocialButton" disabled>
+Share Invitation
+</button>
+
+<button class="secondary-button"
+id="emailSocialButton" disabled>
+Email Invitation
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:24px">
+
+<h3>My Saved Invitations</h3>
+
+<p class="small">
+These invitations are saved in this browser only.
+They are not public community listings.
+</p>
+
+<div id="savedEvents" class="grid-2"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PERSONAL GOLFER PROFILE -->
+
+<section class="section" id="profiles">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>My Golfer Profile</h2>
+
+<p>
+Create a personal golf introduction that you
+can share with prospective playing partners.
+</p>
+
+</div>
+
+<div class="panel">
+
+<form id="profileForm">
+
+<div class="grid-3">
+
+<div class="field">
+
+<label for="profileName">Your name</label>
+
+<input id="profileName"
+maxlength="80"
+placeholder="Name or nickname" required>
+
+</div>
+
+<div class="field">
+
+<label for="profileLocation">City and state</label>
+
+<input id="profileLocation"
+maxlength="100"
+placeholder="Your general location">
+
+</div>
+
+<div class="field">
+
+<label for="profileSkill">Playing level</label>
+
+<select id="profileSkill">
+
+<option>Beginner</option>
+<option>Recreational</option>
+<option>Intermediate</option>
+<option>Advanced</option>
+<option>Competitive</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="profileHandicap">Handicap, if known</label>
+
+<input id="profileHandicap"
+maxlength="20"
+placeholder="Optional">
+
+</div>
+
+<div class="field">
+
+<label for="profileCourse">Favorite golf course</label>
+
+<input id="profileCourse"
+maxlength="150"
+placeholder="Optional">
+
+</div>
+
+<div class="field">
+
+<label for="profileAvailability">Availability</label>
+
+<select id="profileAvailability">
+
+<option>Flexible</option>
+<option>Weekdays</option>
+<option>Weekends</option>
+<option>Mornings</option>
+<option>Afternoons</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="field" style="margin-top:15px">
+
+<label for="profileBio">About your golf interests</label>
+
+<textarea id="profileBio"
+maxlength="1000"
+placeholder="Describe your playing preferences"></textarea>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" type="submit">
+Save My Profile
+</button>
+
+<button class="secondary-button"
+type="button" id="shareProfileButton">
+Share My Profile
+</button>
+
+</div>
+
+</form>
+
+<div class="notice">
+Your profile is private to this browser unless you
+choose to share it. GolfMixer.com does not maintain
+a public golfer membership database.
+Avoid including sensitive personal information.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WEATHER -->
+
+<section class="section" id="weather">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="eyebrow">
+Plan Your Round
+</div>
+
+<h2>Golf Weather Center</h2>
+
+<p>
+Current conditions and seven-day forecasts
+for your selected location.
+</p>
+
+</div>
+
+<div class="panel">
+
+<form id="weatherForm">
+
+<div class="grid-2">
+
+<div class="field">
+
+<label for="weatherCity">City or ZIP code</label>
+
+<input id="weatherCity"
+placeholder="Williamsburg, VA or 23188"
+maxlength="120">
+
+</div>
+
+<div class="field">
+
+<label for="weatherUnits">Temperature units</label>
+
+<select id="weatherUnits">
+
+<option value="fahrenheit">Fahrenheit</option>
+<option value="celsius">Celsius</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" type="submit">
+Get Golf Weather
+</button>
+
+<button class="secondary-button"
+type="button" id="weatherGPS">
+📍 Weather Near Me
+</button>
+
+<button class="secondary-button"
+type="button" id="weatherSelected">
+Use Course Search Location
+</button>
+
+</div>
+
+</form>
+
+<div id="weatherStatus" class="status"
+role="status">
+Select a location to load weather information.
+</div>
+
+<div id="weatherCurrent" class="weather-grid"></div>
+
+<div id="weatherForecast" class="forecast-grid"></div>
+
+<div class="notice">
+
+Weather data:
+<a href="https://open-meteo.com/"
+target="_blank" rel="noopener noreferrer">
+Open-Meteo
+</a>.
+
+Forecasts are estimates. Check official local weather
+warnings before playing. Leave exposed areas when
+thunder or lightning threatens.
+
+</div>
+
+<div class="actions">
+
+<a class="secondary-button"
+href="https://www.weather.gov/"
+target="_blank" rel="noopener noreferrer">
+National Weather Service ↗
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TEE TIMES -->
+
+<section class="section" id="teetimes">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>Tee Time Booking Center</h2>
+
+<p>
+Explore established golf reservation services.
+</p>
+
+</div>
+
+<div class="grid-3" id="teeTimeResources"></div>
+
+<div class="notice">
+Tee times, prices, cancellation policies and
+availability are provided by the booking service
+or golf course. GolfMixer.com does not process
+reservations or payments.
+</div>
+
+</div>
+
+</section>
+
+<!-- SCORECARD -->
+
+<section class="section" id="scorecard">
+
+<div class="container">
+
+<div class="section-heading">
+
+<div class="eyebrow">
+Every Stroke Counts
+</div>
+
+<h2>Digital Golf Scorecard</h2>
+
+<p>
+Keep score for up to four golfers.
+Save completed rounds to your personal history.
+</p>
+
+</div>
+
+<div class="panel">
+
+<form id="scoreSetup">
+
+<div class="grid-4">
+
+<div class="field">
+
+<label for="scoreCourse">Golf course</label>
+
+<input id="scoreCourse"
+maxlength="150"
+placeholder="Course name" required>
+
+</div>
+
+<div class="field">
+
+<label for="scoreDate">Round date</label>
+
+<input id="scoreDate" type="date" required>
+
+</div>
+
+<div class="field">
+
+<label for="holeCount">Number of holes</label>
+
+<select id="holeCount">
+
+<option value="9">9 Holes</option>
+<option value="18" selected>18 Holes</option>
+
+</select>
+
+</div>
+
+<div class="field">
+
+<label for="playerCount">Players</label>
+
+<select id="playerCount">
+
+<option value="1">1 Player</option>
+<option value="2">2 Players</option>
+<option value="3">3 Players</option>
+<option value="4" selected>4 Players</option>
+
+</select>
+
+</div>
+
+</div>
+
+<div class="player-names">
+
+<div class="field">
+
+<label for="player1">Player 1 — You</label>
+
+<input id="player1"
+value="Me"
+maxlength="40">
+
+</div>
+
+<div class="field">
+
+<label for="player2">Player 2</label>
+
+<input id="player2"
+value="Player 2"
+maxlength="40">
+
+</div>
+
+<div class="field">
+
+<label for="player3">Player 3</label>
+
+<input id="player3"
+value="Player 3"
+maxlength="40">
+
+</div>
+
+<div class="field">
+
+<label for="player4">Player 4</label>
+
+<input id="player4"
+value="Player 4"
+maxlength="40">
+
+</div>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" type="submit">
+Start New Scorecard
+</button>
+
+</div>
+
+</form>
+
+<div id="activeScorecard" hidden>
+
+<h3 id="activeRoundTitle"
+style="margin-top:28px"></h3>
+
+<p class="small">
+Enter the actual par for each hole and each
+player's gross strokes. No course pars are assumed.
+</p>
+
+<div class="table-wrap">
+
+<table id="scoreTable"></table>
+
+</div>
+
+<div class="actions">
+
+<button class="gold-button" id="saveRoundButton">
+Save Completed Round
+</button>
+
+<button class="secondary-button" id="copyScoreButton">
+Copy Scorecard
+</button>
+
+<button class="secondary-button" id="printScoreButton">
+Print Scorecard
+</button>
+
+</div>
+
+<p id="scoreStatus" class="status" role="status"></p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATISTICS -->
+
+<section class="section" id="statistics">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>My Golf Statistics</h2>
+
+<p>
+Track your own completed rounds and scoring progress.
+Player 1 is used for your personal statistics.
+</p>
+
+</div>
+
+<div class="stats-grid">
+
+<div class="stat">
+
+<div class="stat-label">Rounds Played</div>
+
+<div class="stat-value" id="statRounds">0</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-label">Best 18-Hole Score</div>
+
+<div class="stat-value" id="statBest">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-label">Average 18-Hole Score</div>
+
+<div class="stat-value" id="statAverage">—</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-label">Best 9-Hole Score</div>
+
+<div class="stat-value" id="statBestNine">—</div>
+
+</div>
+
+</div>
+
+<div class="panel" style="margin-top:20px">
+
+<h3>My Round History</h3>
+
+<div class="actions">
+
+<button class="secondary-button"
+id="exportRoundsButton">
+Export Round History
+</button>
+
+</div>
+
+<div class="grid-2"
+id="roundHistory"
+style="margin-top:20px"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- HANDICAP ESTIMATOR -->
+
+<section class="section" id="handicap">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>Golf Handicap Estimator</h2>
+
+<p>
+Estimate your handicap using 18-hole score
+differentials and course rating information.
+</p>
+
+</div>
+
+<div class="panel">
+
+<h3>Enter Your Recent Rounds</h3>
+
+<p>
+Use adjusted gross scores, the course rating
+and slope rating for the tees you played.
+Enter your most recent rounds, oldest first.
+</p>
+
+<div id="handicapRows"></div>
+
+<div class="actions">
+
+<button class="secondary-button"
+id="addHandicapRound">
++ Add Round
+</button>
+
+<button class="gold-button"
+id="calculateHandicap">
+Calculate Estimate
+</button>
+
+<button class="secondary-button"
+id="resetHandicap">
+Reset
+</button>
+
+</div>
+
+<div class="calculation-result"
+id="handicapResult"
+role="status">—</div>
+
+<p id="handicapExplanation" class="small"></p>
+
+<div class="notice">
+This is an unofficial educational estimator.
+It does not account for every World Handicap
+System adjustment, including playing conditions,
+exceptional scores, caps and incomplete rounds.
+It does not establish an official Handicap Index.
+</div>
+
+<div class="actions">
+
+<a class="secondary-button"
+href="https://www.usga.org/handicapping.html"
+target="_blank" rel="noopener noreferrer">
+Official USGA Handicap Resources ↗
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAVORITES -->
+
+<section class="section" id="favorites">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>My Favorite Golf Courses</h2>
+
+<p>
+Save your favorite courses for convenient access.
+</p>
+
+</div>
+
+<div class="course-grid" id="favoriteCourses"></div>
+
+</div>
+
+</section>
 
 <!-- NEWS -->
-<section id="news" class="space-y-6">
 
-  <div class="border-b-2 border-[#D4AF37] pb-3">
+<section class="section" id="news">
 
-    <h2 class="text-3xl md:text-4xl font-extrabold gold-gradient-text">
-      Golf News & Resources
-    </h2>
+<div class="container">
 
-    <p class="text-lg text-gray-300 mt-1">
-      Quick access to established golf organizations and resources.
-    </p>
+<div class="section-heading">
 
-  </div>
+<div class="eyebrow">
+Stay Connected to the Game
+</div>
 
+<h2>Golf News & Tournaments</h2>
 
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<p>
+Access current news, tournament schedules,
+leaderboards and official golf organizations.
+</p>
 
-    <div class="golf-card-bg border border-[#1E4D32] rounded-xl p-6 flex flex-col justify-between gap-5">
+</div>
 
-      <div>
-        <span class="badge">TOURNAMENTS</span>
+<div class="grid-3" id="newsResources"></div>
 
-        <h3 class="text-xl font-bold text-white mt-3">
-          PGA TOUR
-        </h3>
-
-        <p class="text-gray-300 text-sm mt-2">
-          Visit the official PGA TOUR website for schedules, scores and tournament information.
-        </p>
-      </div>
-
-      <a
-        href="https://www.pgatour.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block text-center gold-button py-2.5 px-4 rounded-lg">
-        PGA TOUR ↗
-      </a>
-
-    </div>
-
-
-    <div class="golf-card-bg border border-[#1E4D32] rounded-xl p-6 flex flex-col justify-between gap-5">
-
-      <div>
-        <span class="badge">GOLF ORGANIZATION</span>
-
-        <h3 class="text-xl font-bold text-white mt-3">
-          PGA of America
-        </h3>
-
-        <p class="text-gray-300 text-sm mt-2">
-          Golf instruction, professionals, events and golf resources.
-        </p>
-      </div>
-
-      <a
-        href="https://www.pga.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block text-center gold-button py-2.5 px-4 rounded-lg">
-        PGA.com ↗
-      </a>
-
-    </div>
-
-
-    <div class="golf-card-bg border border-[#1E4D32] rounded-xl p-6 flex flex-col justify-between gap-5">
-
-      <div>
-        <span class="badge">LPGA</span>
-
-        <h3 class="text-xl font-bold text-white mt-3">
-          LPGA
-        </h3>
-
-        <p class="text-gray-300 text-sm mt-2">
-          Official LPGA tournament and women's professional golf resources.
-        </p>
-      </div>
-
-      <a
-        href="https://www.lpga.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="block text-center gold-button py-2.5 px-4 rounded-lg">
-        LPGA.com ↗
-      </a>
-
-    </div>
-
-  </div>
+</div>
 
 </section>
 
+<!-- SHOPPING -->
 
-<!-- USER DATA / PRIVACY CONTROLS -->
-<section class="space-y-6">
+<section class="section" id="shopping">
 
-  <div class="golf-card-bg border-2 border-[#1E4D32] rounded-xl p-6">
+<div class="container">
 
-    <h2 class="text-2xl font-bold gold-text">
-      Your GolfMixer Data
-    </h2>
+<div class="section-heading">
 
-    <p class="text-gray-300 mt-2">
-      Profiles, mixer posts, social posts and preferences created on this browser
-      are stored locally in your browser. They are not automatically published
-      to a central GolfMixer database by this single-page version.
-    </p>
+<h2>Golf Shopping Center</h2>
 
-    <div class="flex flex-wrap gap-3 mt-5">
+<p>
+Explore golf clubs, equipment, apparel,
+accessories and golf technology.
+</p>
 
-      <button
-        onclick="exportMyData()"
-        class="gold-button px-5 py-2.5 rounded-lg">
-        Export My Data
-      </button>
+</div>
 
-      <button
-        onclick="clearMyData()"
-        class="border border-red-500 text-red-300 px-5 py-2.5 rounded-lg">
-        Delete My Local Data
-      </button>
+<div class="panel" style="margin-bottom:20px">
 
-    </div>
+<form id="shoppingForm">
 
-  </div>
+<label for="shoppingQuery">
+What are you looking for?
+</label>
+
+<div class="grid-2">
+
+<input id="shoppingQuery"
+placeholder="Golf clubs, golf shoes, rangefinders..."
+maxlength="150" required>
+
+<button class="gold-button" type="submit">
+Search Golf Shopping
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<div class="grid-3" id="shoppingResources"></div>
+
+</div>
+
+</section>
+
+<!-- INSTRUCTION -->
+
+<section class="section" id="instruction">
+
+<div class="container">
+
+<div class="section-heading">
+
+<h2>Golf Instruction, Rules & Resources</h2>
+
+<p>
+Improve your game and explore official golf resources.
+</p>
+
+</div>
+
+<div class="grid-3" id="instructionResources"></div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section" id="contact">
+
+<div class="container">
+
+<div class="contact-panel">
+
+<div class="eyebrow">
+Connect With GolfMixer.com
+</div>
+
+<h2>Let's Grow the Golf Community</h2>
+
+<p>
+We welcome inquiries from golf courses,
+country clubs, golf organizations, equipment
+companies and prospective strategic partners.
+</p>
+
+<div class="actions" style="justify-content:center">
+
+<a class="gold-button"
+href="mailto:ALL4Aim@hotmail.com?subject=GolfMixer.com%20General%20Inquiry">
+Contact Us
+</a>
+
+<a class="secondary-button"
+href="mailto:ALL4Aim@hotmail.com?subject=GolfMixer.com%20Golf%20Course%20Inquiry">
+Golf Course Inquiries
+</a>
+
+<a class="secondary-button"
+href="mailto:ALL4Aim@hotmail.com?subject=GolfMixer.com%20Partnership%20Inquiry">
+Strategic Partnerships
+</a>
+
+<a class="secondary-button"
+href="mailto:ALL4Aim@hotmail.com?subject=GolfMixer.com%20Advertising%20Inquiry">
+Advertising Inquiries
+</a>
+
+</div>
+
+<p class="small">
+Email links open your email application.
+</p>
+
+</div>
+
+</div>
 
 </section>
 
 </main>
 
+<footer>
 
-<!-- FOOTER -->
-<footer class="bg-[#0A1F14] text-white border-t-2 border-[#D4AF37] py-9 px-5 mt-12">
+<div class="container">
 
-  <div class="max-w-7xl mx-auto space-y-7">
+<div class="footer-grid">
 
-    <div class="flex flex-col md:flex-row justify-between items-start gap-6">
+<div>
 
-      <div>
+<div class="brand-name">
+⛳ Golf<span class="gold-gradient">Mixer</span>.com
+</div>
 
-        <p class="text-3xl font-extrabold tracking-tight">
-          Golf<span class="gold-gradient-text">Mixer</span>.com
-        </p>
+<p class="gold-text">
+The Gold Standard for the Golf Community
+</p>
 
-        <p class="gold-text text-sm mt-1 uppercase tracking-widest">
-          The Gold Standard for the Golf Community
-        </p>
+<p>
+Find a Course. Find a Foursome.
+Find Your Community.
+</p>
 
-        <p class="text-xs text-gray-500 mt-3">
-          © 2026 GolfMixer.com. All rights reserved.
-        </p>
+<p>Free to use. No registration required.</p>
 
-      </div>
+</div>
 
+<div>
 
-      <div class="flex flex-wrap gap-4 text-sm">
+<h3>Explore Golf</h3>
 
-        <button onclick="openModal('privacy-modal')" class="hover:text-[#D4AF37]">
-          Privacy
-        </button>
+<a href="#directory">Golf Course Finder</a>
+<a href="#mixers">Golf Mixers</a>
+<a href="#clubhouse">The 19th Hole</a>
+<a href="#weather">Golf Weather</a>
+<a href="#scorecard">Digital Scorecard</a>
+<a href="#handicap">Handicap Estimator</a>
 
-        <button onclick="openModal('terms-modal')" class="hover:text-[#D4AF37]">
-          Terms
-        </button>
+</div>
 
-        <button onclick="openModal('disclaimer-modal')" class="hover:text-[#D4AF37]">
-          Disclaimer
-        </button>
+<div>
 
-      </div>
+<h3>Golf Resources</h3>
 
-    </div>
+<a href="#teetimes">Tee Times</a>
+<a href="#news">Golf News</a>
+<a href="#shopping">Golf Shopping</a>
+<a href="#instruction">Golf Instruction</a>
+<a href="#favorites">My Favorites</a>
+<a href="#contact">Contact Us</a>
 
+</div>
 
-    <div class="border-t border-[#1E4D32] pt-5">
+</div>
 
-      <p class="text-xs text-gray-400 leading-relaxed">
-        <strong class="text-gray-300">Disclaimer:</strong>
-        GolfMixer.com is an independent golf community and directory concept.
-        It is not affiliated with, sponsored by, endorsed by, or officially connected
-        with PGA TOUR, PGA of America, LPGA, individual golf courses, country clubs,
-        or other third-party organizations unless specifically stated.
-        Third-party names, logos, trademarks and service marks belong to their
-        respective owners.
-      </p>
+<div class="footer-bottom">
 
-    </div>
+<p>
+© <span id="year"></span> GolfMixer.com.
+All rights reserved.
+</p>
 
-  </div>
+<p>
+GolfMixer.com is an independent golf information
+and personal organization platform. Third-party
+names and trademarks belong to their respective
+owners. Listings do not imply partnerships
+or endorsements.
+</p>
+
+<p>
+
+Map data ©
+
+<a href="https://www.openstreetmap.org/copyright"
+target="_blank" rel="noopener noreferrer">
+OpenStreetMap contributors
+</a>.
+
+Weather data provided by
+
+<a href="https://open-meteo.com/"
+target="_blank" rel="noopener noreferrer">
+Open-Meteo
+</a>.
+
+</p>
+
+<button class="text-button"
+data-legal="privacy">
+Privacy Policy
+</button>
+
+<button class="text-button"
+data-legal="terms">
+Terms of Use
+</button>
+
+<button class="text-button"
+data-legal="disclaimer">
+Disclaimer
+</button>
+
+<button class="text-button"
+data-legal="accessibility">
+Accessibility
+</button>
+
+<button class="text-button"
+id="exportDataButton">
+Export My Data
+</button>
+
+<button class="text-button"
+id="clearDataButton">
+Clear My Data
+</button>
+
+</div>
+
+</div>
 
 </footer>
 
+<dialog id="legalDialog">
 
-<!-- PRIVACY MODAL -->
-<div id="privacy-modal" class="modal" onclick="closeModalOnBackdrop(event,'privacy-modal')">
+<h2 id="legalTitle"></h2>
 
-  <div class="modal-card">
+<div id="legalContent"></div>
 
-    <button class="close-modal" onclick="closeModal('privacy-modal')">
-      &times;
-    </button>
+<button class="gold-button" id="closeLegal">
+Close
+</button>
 
-    <h2 class="text-3xl font-extrabold gold-gradient-text">
-      Privacy Notice
-    </h2>
+</dialog>
 
-    <p>
-      GolfMixer.com is designed to minimize unnecessary collection of personal
-      information in this browser-based version.
-    </p>
-
-    <h3 class="text-xl font-bold gold-text mt-6">
-      Information You Enter
-    </h3>
-
-    <p>
-      Information such as a display name, handicap or skill level, home course,
-      location, biography, social posts and mixer information may be stored
-      locally in your browser to make the site functional.
-    </p>
-
-    <h3 class="text-xl font-bold gold-text mt-6">
-      Location
-    </h3>
-
-    <p>
-      GolfMixer.com does not automatically request your device's GPS location.
-      GPS is requested only when you select a location-search feature and your
-      browser asks for permission. You may deny the request.
-    </p>
-
-    <h3 class="text-xl font-bold gold-text mt-6">
-      Analytics
-    </h3>
-
-    <p>
-      The site may use a privacy-oriented analytics service to measure aggregate
-      site visits. No individual visitor log containing IP addresses is presented
-      in the GolfMixer interface.
-    </p>
-
-    <h3 class="text-xl font-bold gold-text mt-6">
-      Your Controls
-    </h3>
-
-    <p>
-      You can export or delete the GolfMixer information stored locally in this
-      browser using the controls provided on the site.
-    </p>
-
-    <p class="text-sm text-gray-500 mt-6">
-      This notice is general website information and is not legal advice.
-      Operators should review the privacy requirements applicable to their
-      business, users and jurisdiction.
-    </p>
-
-  </div>
-
-</div>
-
-
-<!-- TERMS MODAL -->
-<div id="terms-modal" class="modal" onclick="closeModalOnBackdrop(event,'terms-modal')">
-
-  <div class="modal-card">
-
-    <button class="close-modal" onclick="closeModal('terms-modal')">
-      &times;
-    </button>
-
-    <h2 class="text-3xl font-extrabold gold-gradient-text">
-      Terms of Use
-    </h2>
-
-    <ol class="mt-5 space-y-3 list-decimal pl-5">
-
-      <li>
-        GolfMixer.com is intended to provide golf community, directory and
-        event-organizing tools.
-      </li>
-
-      <li>
-        Users are responsible for information they submit and should not post
-        private, confidential, unlawful, abusive or misleading information.
-      </li>
-
-      <li>
-        GolfMixer.com does not guarantee tee-time availability, course availability,
-        event attendance, scores, prices or third-party services.
-      </li>
-
-      <li>
-        Users should independently verify course details, schedules, reservations,
-        fees and event information before relying upon them.
-      </li>
-
-      <li>
-        Third-party websites linked from GolfMixer.com operate independently and
-        have their own terms and privacy policies.
-      </li>
-
-      <li>
-        GolfMixer.com may modify or remove community content that violates the
-        site's rules or creates a safety, legal or technical concern.
-      </li>
-
-    </ol>
-
-    <p class="text-sm text-gray-500 mt-6">
-      This is a general website terms template and should be reviewed by a
-      qualified attorney before being used as final legal terms.
-    </p>
-
-  </div>
-
-</div>
-
-
-<!-- DISCLAIMER MODAL -->
-<div id="disclaimer-modal" class="modal" onclick="closeModalOnBackdrop(event,'disclaimer-modal')">
-
-  <div class="modal-card">
-
-    <button class="close-modal" onclick="closeModal('disclaimer-modal')">
-      &times;
-    </button>
-
-    <h2 class="text-3xl font-extrabold gold-gradient-text">
-      GolfMixer Disclaimer
-    </h2>
-
-    <p>
-      GolfMixer.com is an independent golf community and information platform.
-      It does not represent that every golf course, golfer, event, score,
-      tournament, social gathering, review or third-party link displayed on the
-      site is current, complete or independently verified.
-    </p>
-
-    <p>
-      Golf course information, schedules, prices, reservations and availability
-      can change. Users should confirm important information directly with the
-      relevant golf course or service provider.
-    </p>
-
-    <p>
-      GolfMixer.com is not responsible for the actions, conduct, availability,
-      accuracy or policies of users, golf courses, event hosts or third-party
-      websites.
-    </p>
-
-    <p>
-      Community meetups are user-organized activities. Users should use
-      reasonable judgment and appropriate safety precautions when meeting people
-      they do not already know.
-    </p>
-
-    <p class="text-sm text-gray-500 mt-6">
-      This disclaimer is general informational language and is not legal advice.
-    </p>
-
-  </div>
-
-</div>
-
-
-<!-- TOAST -->
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+<div class="toast" id="toast"
+role="status" aria-live="polite" hidden></div>
 
 <script>
 
-/* =========================================================
-   GOLFMIXER APPLICATION
-   ========================================================= */
+"use strict";
 
-const STORAGE = {
-  profiles:"golfmixer_profiles_v2",
-  socials:"golfmixer_socials_v2",
-  mixers:"golfmixer_mixers_v2",
-  activeProfile:"golfmixer_active_profile_v2"
-};
+const $ = id => document.getElementById(id);
 
+const STORAGE_PREFIX = "golfmixer_v2_";
 
-/* =========================================================
-   COURSE DATABASE
-   ========================================================= */
+const CONTACT_EMAIL = "ALL4Aim@hotmail.com";
 
-const courseDatabase = [
+let map = null;
+let markers = null;
+let userMarker = null;
+let currentLocation = null;
+let allCourses = [];
+let displayLimit = 24;
+let searching = false;
+let weatherRequest = 0;
+let toastTimer;
+let activeRound = null;
+let mixerInvitation = "";
+let socialInvitation = "";
 
-  {
-    name:"Golden Horseshoe Golf Club",
-    state:"VA",
-    zip:"23185",
-    city:"Williamsburg",
-    type:"Championship Course",
-    holes:18,
-    rating:"Featured",
-    lat:37.2707,
-    lon:-76.7075,
-    url:"https://www.colonialwilliamsburgresorts.com/golf/"
-  },
-
-  {
-    name:"Kingsmill Resort Golf Club",
-    state:"VA",
-    zip:"23185",
-    city:"Williamsburg",
-    type:"Resort Golf",
-    holes:36,
-    rating:"Featured",
-    lat:37.2305,
-    lon:-76.6631,
-    url:"https://www.kingsmill.com/golf/"
-  },
-
-  {
-    name:"Williamsburg National Golf Club",
-    state:"VA",
-    zip:"23188",
-    city:"Williamsburg",
-    type:"Golf Club",
-    holes:36,
-    rating:"Featured",
-    lat:37.3100,
-    lon:-76.7600,
-    url:"https://williamsburgnationalgolfclub.com/"
-  },
-
-  {
-    name:"TPC Sawgrass",
-    state:"FL",
-    zip:"32082",
-    city:"Ponte Vedra Beach",
-    type:"PGA TOUR Resort",
-    holes:18,
-    rating:"Featured",
-    lat:30.1975,
-    lon:-81.3931,
-    url:"https://tpc.com/sawgrass/"
-  },
-
-  {
-    name:"Pebble Beach Golf Links",
-    state:"CA",
-    zip:"93953",
-    city:"Pebble Beach",
-    type:"Resort Golf",
-    holes:18,
-    rating:"Featured",
-    lat:36.5688,
-    lon:-121.9506,
-    url:"https://www.pebblebeach.com/golf/pebble-beach-golf-links/"
-  },
-
-  {
-    name:"Pinehurst No. 2",
-    state:"NC",
-    zip:"28374",
-    city:"Pinehurst",
-    type:"Resort Golf",
-    holes:18,
-    rating:"Featured",
-    lat:35.1896,
-    lon:-79.4684,
-    url:"https://www.pinehurst.com/golf/courses/no-2/"
-  },
-
-  {
-    name:"Ocean Course at Kiawah Island",
-    state:"SC",
-    zip:"29455",
-    city:"Kiawah Island",
-    type:"Resort Golf",
-    holes:18,
-    rating:"Featured",
-    lat:32.6108,
-    lon:-80.0345,
-    url:"https://kiawahresort.com/golf/the-ocean-course/"
-  }
-
+const states = [
+["AL","Alabama"],
+["AK","Alaska"],
+["AZ","Arizona"],
+["AR","Arkansas"],
+["CA","California"],
+["CO","Colorado"],
+["CT","Connecticut"],
+["DE","Delaware"],
+["FL","Florida"],
+["GA","Georgia"],
+["HI","Hawaii"],
+["ID","Idaho"],
+["IL","Illinois"],
+["IN","Indiana"],
+["IA","Iowa"],
+["KS","Kansas"],
+["KY","Kentucky"],
+["LA","Louisiana"],
+["ME","Maine"],
+["MD","Maryland"],
+["MA","Massachusetts"],
+["MI","Michigan"],
+["MN","Minnesota"],
+["MS","Mississippi"],
+["MO","Missouri"],
+["MT","Montana"],
+["NE","Nebraska"],
+["NV","Nevada"],
+["NH","New Hampshire"],
+["NJ","New Jersey"],
+["NM","New Mexico"],
+["NY","New York"],
+["NC","North Carolina"],
+["ND","North Dakota"],
+["OH","Ohio"],
+["OK","Oklahoma"],
+["OR","Oregon"],
+["PA","Pennsylvania"],
+["RI","Rhode Island"],
+["SC","South Carolina"],
+["SD","South Dakota"],
+["TN","Tennessee"],
+["TX","Texas"],
+["UT","Utah"],
+["VT","Vermont"],
+["VA","Virginia"],
+["WA","Washington"],
+["WV","West Virginia"],
+["WI","Wisconsin"],
+["WY","Wyoming"],
+["DC","District of Columbia"]
 ];
 
+function escapeHTML(value){
 
-/* =========================================================
-   DEFAULT DATA
-   ========================================================= */
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    character => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#39;"
+    })[character]
+  );
 
-const defaultProfiles = [
+}
 
-  {
-    id:"seed-profile-1",
-    name:"Ralph Hughes",
-    handicap:"8.2 Index",
-    course:"Golden Horseshoe Golf Club",
-    location:"Williamsburg, VA",
-    bio:"Avid golfer who enjoys weekend rounds and meeting local golfers.",
-    photo:"https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=300&q=80",
-    createdAt:Date.now()
-  },
-
-  {
-    id:"seed-profile-2",
-    name:"Robert Kayian",
-    handicap:"14.0 Index",
-    course:"Kingsmill Resort",
-    location:"Williamsburg, VA",
-    bio:"GolfMixer.com founder and golf community enthusiast.",
-    photo:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80",
-    createdAt:Date.now()
-  }
-
-];
-
-
-const defaultSocials = [
-
-  {
-    id:101,
-    author:"Dave Albert",
-    club:"Kingsmill Resort Clubhouse",
-    activity:"Post-Round Drinks & Cocktail Hour",
-    date:"",
-    desc:"Finished 18 holes and heading to the patio for a social gathering.",
-    attendees:["Dave Albert"],
-    createdAt:Date.now()
-  },
-
-  {
-    id:102,
-    author:"Piero Barbagallo",
-    club:"Golden Horseshoe Patio",
-    activity:"Clubhouse Dinner & Patio Social",
-    date:"",
-    desc:"Hosting a group dinner at the clubhouse. GolfMixer members welcome.",
-    attendees:["Piero Barbagallo"],
-    createdAt:Date.now()
-  }
-
-];
-
-
-const defaultMixers = [
-
-  {
-    id:201,
-    host:"Ralph H.",
-    course:"Golden Horseshoe Golf Club",
-    type:"Weekend Scramble",
-    date:"",
-    totalSpots:4,
-    attendees:["Ralph H."],
-    createdAt:Date.now()
-  },
-
-  {
-    id:202,
-    host:"Mike S.",
-    course:"Kingsmill Golf Club",
-    type:"Casual 4-Some Match",
-    date:"",
-    totalSpots:4,
-    attendees:["Mike S."],
-    createdAt:Date.now()
-  }
-
-];
-
-
-/* =========================================================
-   STORAGE HELPERS
-   ========================================================= */
-
-function readStorage(key, fallback){
+function readData(key,fallback){
 
   try{
 
-    const value = localStorage.getItem(key);
+    const value = localStorage.getItem(
+      STORAGE_PREFIX+key
+    );
 
-    if(!value){
-      return fallback;
-    }
+    return value === null
+      ? fallback
+      : JSON.parse(value);
 
-    const parsed = JSON.parse(value);
-
-    return parsed;
-
-  }catch(error){
-
-    console.warn("Storage read error:",error);
+  }catch{
 
     return fallback;
 
@@ -1466,1217 +2991,3305 @@ function readStorage(key, fallback){
 
 }
 
-
-function writeStorage(key,value){
+function writeData(key,value){
 
   try{
 
     localStorage.setItem(
-      key,
+      STORAGE_PREFIX+key,
       JSON.stringify(value)
     );
 
-  }catch(error){
+    return true;
 
-    console.warn("Storage write error:",error);
+  }catch{
 
-    showToast(
-      "Your browser could not save this information."
+    showToast("Browser storage is unavailable.");
+
+    return false;
+
+  }
+
+}
+
+function getList(key){
+
+  const data = readData(key,[]);
+
+  return Array.isArray(data) ? data : [];
+
+}
+
+function makeID(){
+
+  return window.crypto && crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now()+"-"+Math.random();
+
+}
+
+function today(){
+
+  const now = new Date();
+
+  const local = new Date(
+    now.getTime()-now.getTimezoneOffset()*60000
+  );
+
+  return local.toISOString().slice(0,10);
+
+}
+
+function showToast(message){
+
+  clearTimeout(toastTimer);
+
+  $("toast").textContent = message;
+  $("toast").hidden = false;
+
+  toastTimer = setTimeout(() => {
+
+    $("toast").hidden = true;
+
+  },4500);
+
+}
+
+function safeURL(value){
+
+  try{
+
+    const url = new URL(value);
+
+    return ["https:","http:"].includes(url.protocol)
+      ? url.href
+      : "";
+
+  }catch{
+
+    return "";
+
+  }
+
+}
+
+function externalLink(label,url,className){
+
+  const link = document.createElement("a");
+
+  link.textContent = label;
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.className = className || "secondary-button";
+
+  return link;
+
+}
+
+function actionButton(label,handler,className){
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.textContent = label;
+  button.className = className || "secondary-button";
+  button.onclick = handler;
+
+  return button;
+
+}
+
+function emptyMessage(container,message){
+
+  const div = document.createElement("div");
+
+  div.className = "empty";
+  div.textContent = message;
+  div.style.gridColumn = "1 / -1";
+
+  container.appendChild(div);
+
+}
+
+async function copyText(text){
+
+  try{
+
+    await navigator.clipboard.writeText(text);
+
+    showToast("Copied successfully.");
+
+  }catch{
+
+    window.prompt("Copy the following text:",text);
+
+  }
+
+}
+
+async function shareText(text,title){
+
+  if(!text) return;
+
+  if(navigator.share){
+
+    try{
+
+      await navigator.share({
+        title:title,
+        text:text
+      });
+
+      return;
+
+    }catch(error){
+
+      if(error.name === "AbortError") return;
+
+    }
+
+  }
+
+  await copyText(text);
+
+}
+
+function emailText(subject,text){
+
+  window.location.href =
+    "mailto:?subject="+encodeURIComponent(subject)+
+    "&body="+encodeURIComponent(text);
+
+}
+
+async function fetchJSON(url,options={},timeout=25000){
+
+  const controller = new AbortController();
+
+  const timer = setTimeout(
+    () => controller.abort(),
+    timeout
+  );
+
+  try{
+
+    const response = await fetch(url,{
+      ...options,
+      signal:controller.signal
+    });
+
+    if(!response.ok){
+
+      throw new Error("Service unavailable");
+
+    }
+
+    return await response.json();
+
+  }finally{
+
+    clearTimeout(timer);
+
+  }
+
+}
+
+/* ACCESSIBILITY */
+
+function applyAccessibility(){
+
+  const large = Boolean(readData("largeText",false));
+
+  const contrast = Boolean(readData("contrast",false));
+
+  document.body.classList.toggle("large-text",large);
+
+  document.body.classList.toggle(
+    "high-contrast",
+    contrast
+  );
+
+  $("largeTextButton").setAttribute(
+    "aria-pressed",
+    String(large)
+  );
+
+  $("contrastButton").setAttribute(
+    "aria-pressed",
+    String(contrast)
+  );
+
+  $("largeTextButton").textContent =
+    large ? "A− Standard Text" : "A+ Large Text";
+
+  $("contrastButton").textContent =
+    contrast ? "Standard Contrast" : "High Contrast";
+
+}
+
+$("largeTextButton").onclick = () => {
+
+  writeData(
+    "largeText",
+    !document.body.classList.contains("large-text")
+  );
+
+  applyAccessibility();
+
+};
+
+$("contrastButton").onclick = () => {
+
+  writeData(
+    "contrast",
+    !document.body.classList.contains("high-contrast")
+  );
+
+  applyAccessibility();
+
+};
+
+$("menuButton").onclick = () => {
+
+  const open = $("navigation").classList.toggle("open");
+
+  $("menuButton").setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+
+};
+
+document.querySelectorAll("nav a").forEach(link => {
+
+  link.addEventListener("click",() => {
+
+    $("navigation").classList.remove("open");
+
+    $("menuButton").setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+  });
+
+});
+
+/* STATE DIRECTORY */
+
+states.forEach(([code,name]) => {
+
+  const option = document.createElement("option");
+
+  option.value = code;
+  option.textContent = name;
+
+  $("stateInput").appendChild(option);
+
+});
+
+/* MAP */
+
+function initializeMap(){
+
+  if(typeof L === "undefined"){
+
+    $("map").textContent =
+      "Interactive map is temporarily unavailable. "+
+      "Course search and directions links can still be used.";
+
+    return;
+
+  }
+
+  map = L.map("map",{
+    scrollWheelZoom:false
+  }).setView([39.5,-98.35],4);
+
+  L.tileLayer(
+    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+      maxZoom:19,
+      attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }
+  ).addTo(map);
+
+  markers = L.layerGroup().addTo(map);
+
+}
+
+function showLocationOnMap(location){
+
+  if(!map) return;
+
+  if(userMarker){
+
+    map.removeLayer(userMarker);
+
+  }
+
+  userMarker = L.circleMarker(
+    [location.lat,location.lon],
+    {
+      radius:9,
+      color:"#FFFFFF",
+      weight:3,
+      fillColor:"#1683FF",
+      fillOpacity:1
+    }
+  ).addTo(map);
+
+  const label = document.createElement("div");
+
+  label.textContent = location.label;
+
+  userMarker.bindPopup(label);
+
+  map.setView([location.lat,location.lon],10);
+
+}
+
+/* LOCATION SEARCH */
+
+async function geocodeLocation(query,stateCode=""){
+
+  const cleaned = query.trim();
+
+  if(!cleaned){
+
+    throw new Error("Enter a city or ZIP code.");
+
+  }
+
+  if(/^\d{5}$/.test(cleaned)){
+
+    const data = await fetchJSON(
+      "https://api.zippopotam.us/us/"+
+      encodeURIComponent(cleaned)
+    );
+
+    const place = data.places && data.places[0];
+
+    if(!place){
+
+      throw new Error("ZIP code not found.");
+
+    }
+
+    if(stateCode && place["state abbreviation"] !== stateCode){
+
+      throw new Error(
+        "The ZIP code does not match the selected state."
+      );
+
+    }
+
+    return {
+      lat:Number(place.latitude),
+      lon:Number(place.longitude),
+      label:place["place name"]+", "+
+        place["state abbreviation"]+
+        " "+cleaned
+    };
+
+  }
+
+  const parts = cleaned.split(",");
+
+  const city = parts[0].trim();
+
+  const stateText = stateCode ||
+    (parts[1] || "").trim();
+
+  const matchingState = states.find(([code,name]) =>
+    code.toLowerCase() === stateText.toLowerCase() ||
+    name.toLowerCase() === stateText.toLowerCase()
+  );
+
+  const url = new URL(
+    "https://geocoding-api.open-meteo.com/v1/search"
+  );
+
+  url.searchParams.set("name",city);
+  url.searchParams.set("count","100");
+  url.searchParams.set("language","en");
+  url.searchParams.set("format","json");
+  url.searchParams.set("countryCode","US");
+
+  const data = await fetchJSON(url.toString());
+
+  let results = (data.results || []).filter(
+    result => result.country_code === "US"
+  );
+
+  if(matchingState){
+
+    results = results.filter(result =>
+      result.admin1 === matchingState[1]
+    );
+
+  }else if(stateText){
+
+    results = results.filter(result =>
+      String(result.admin1 || "").toLowerCase() ===
+      stateText.toLowerCase()
     );
 
   }
 
-}
+  if(!results.length){
 
+    throw new Error(
+      "Location not found. Try a city and state or ZIP code."
+    );
 
-/* =========================================================
-   DATA ACCESS
-   ========================================================= */
+  }
 
-let golferProfiles =
-  readStorage(
-    STORAGE.profiles,
-    defaultProfiles
+  const exact = results.filter(result =>
+    result.name.toLowerCase() === city.toLowerCase()
   );
 
-let socialPosts =
-  readStorage(
-    STORAGE.socials,
-    defaultSocials
-  );
+  if(exact.length){
 
-let golfMixers =
-  readStorage(
-    STORAGE.mixers,
-    defaultMixers
-  );
+    results = exact;
 
-let activeUserProfile =
-  readStorage(
-    STORAGE.activeProfile,
-    null
-  );
+  }
 
+  if(!stateText){
 
-/* =========================================================
-   INITIALIZATION
-   ========================================================= */
+    const distinctStates = new Set(
+      results.map(result => result.admin1)
+    );
 
-document.addEventListener("DOMContentLoaded",function(){
+    if(distinctStates.size > 1){
 
-  renderCourses(courseDatabase);
+      throw new Error(
+        "Several locations match. Please include a state or ZIP code."
+      );
 
-  renderProfiles();
+    }
 
-  renderSocialFeed();
+  }
 
-  renderMixers();
+  const result = results[0];
 
-  updateCounters();
-
-  setupDateMinimums();
-
-  autoFillUserForms();
-
-});
-
-
-/* =========================================================
-   MOBILE MENU
-   ========================================================= */
-
-function toggleMobileMenu(){
-
-  document
-    .getElementById("mobile-menu")
-    .classList.toggle("open");
+  return {
+    lat:Number(result.latitude),
+    lon:Number(result.longitude),
+    label:result.name+
+      (result.admin1 ? ", "+result.admin1 : "")
+  };
 
 }
 
+function requestGPS(){
 
-function closeMobileMenu(){
+  return new Promise((resolve,reject) => {
 
-  document
-    .getElementById("mobile-menu")
-    .classList.remove("open");
+    if(!navigator.geolocation){
+
+      reject(new Error(
+        "GPS is not supported by this browser."
+      ));
+
+      return;
+
+    }
+
+    navigator.geolocation.getCurrentPosition(
+
+      position => {
+
+        resolve({
+          lat:position.coords.latitude,
+          lon:position.coords.longitude,
+          label:"Your current GPS location"
+        });
+
+      },
+
+      error => {
+
+        const messages = {
+          1:"Location permission denied. Enter a city or ZIP code instead.",
+          2:"Your location could not be determined.",
+          3:"Location request timed out."
+        };
+
+        reject(new Error(
+          messages[error.code] || "Location unavailable."
+        ));
+
+      },
+
+      {
+        enableHighAccuracy:false,
+        timeout:15000,
+        maximumAge:60000
+      }
+
+    );
+
+  });
 
 }
 
+function distanceMiles(lat1,lon1,lat2,lon2){
 
-/* =========================================================
-   TOAST
-   ========================================================= */
+  const radians = value => value*Math.PI/180;
 
-let toastTimer = null;
+  const dLat = radians(lat2-lat1);
+  const dLon = radians(lon2-lon1);
 
+  const a =
+    Math.sin(dLat/2)**2+
+    Math.cos(radians(lat1))*
+    Math.cos(radians(lat2))*
+    Math.sin(dLon/2)**2;
 
-function showToast(message){
+  return 3958.76*2*Math.atan2(
+    Math.sqrt(a),
+    Math.sqrt(Math.max(0,1-a))
+  );
 
-  const toast =
-    document.getElementById("toast");
+}
 
-  toast.textContent = message;
+/* LIVE COURSE DISCOVERY */
 
-  toast.classList.add("show");
+function normalizeCourse(element,location){
 
-  clearTimeout(toastTimer);
+  const tags = element.tags || {};
 
-  toastTimer = setTimeout(
-    function(){
-      toast.classList.remove("show");
+  const lat = Number(
+    element.lat ?? element.center?.lat
+  );
+
+  const lon = Number(
+    element.lon ?? element.center?.lon
+  );
+
+  if(!Number.isFinite(lat) ||
+     !Number.isFinite(lon)){
+
+    return null;
+
+  }
+
+  const street = [
+    tags["addr:housenumber"],
+    tags["addr:street"]
+  ].filter(Boolean).join(" ");
+
+  const address = [
+    street,
+    tags["addr:city"],
+    tags["addr:state"],
+    tags["addr:postcode"]
+  ].filter(Boolean).join(", ");
+
+  let access = "unknown";
+
+  if(tags.access === "yes" ||
+     tags.access === "public"){
+
+    access = "public";
+
+  }else if(tags.access === "private"){
+
+    access = "private";
+
+  }
+
+  return {
+    id:element.type+"-"+element.id,
+    name:tags.name || "Unnamed mapped golf course",
+    lat,
+    lon,
+    address,
+    phone:tags["contact:phone"] || tags.phone || "",
+    website:safeURL(
+      tags["contact:website"] || tags.website || ""
+    ),
+    holes:tags["golf:holes"] || tags.holes || "",
+    access,
+    accessNote:tags.access || "",
+    distance:distanceMiles(
+      location.lat,
+      location.lon,
+      lat,
+      lon
+    )
+  };
+
+}
+
+async function loadCourses(location){
+
+  currentLocation = location;
+
+  $("visitorLocation").textContent = location.label;
+
+  $("courseStatus").textContent =
+    "Searching mapped golf courses near "+
+    location.label+"...";
+
+  showLocationOnMap(location);
+
+  const radiusMiles = Number($("radiusInput").value);
+
+  const radiusMeters = Math.round(radiusMiles*1609.344);
+
+  const query = `
+    [out:json][timeout:30];
+    (
+      nwr["leisure"="golf_course"]
+      (around:${radiusMeters},${location.lat},${location.lon});
+    );
+    out center;
+  `;
+
+  const endpoint =
+    "https://overpass-api.de/api/interpreter";
+
+  const data = await fetchJSON(
+    endpoint,
+    {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/x-www-form-urlencoded"
+      },
+      body:new URLSearchParams({
+        data:query
+      }).toString()
     },
-    3500
+    45000
   );
 
+  const courses = (data.elements || [])
+    .map(element => normalizeCourse(element,location))
+    .filter(Boolean)
+    .filter(course => course.distance <= radiusMiles)
+    .sort((a,b) => a.distance-b.distance);
+
+  const unique = [];
+
+  courses.forEach(course => {
+
+    const duplicate = unique.some(existing =>
+
+      existing.name !== "Unnamed mapped golf course" &&
+
+      existing.name.toLowerCase() ===
+      course.name.toLowerCase() &&
+
+      distanceMiles(
+        existing.lat,
+        existing.lon,
+        course.lat,
+        course.lon
+      ) < .5
+
+    );
+
+    if(!duplicate){
+
+      unique.push(course);
+
+    }
+
+  });
+
+  allCourses = unique;
+
+  displayLimit = 24;
+
+  $("courseFilter").value = "";
+  $("accessFilter").value = "all";
+
+  $("courseStatus").textContent =
+    allCourses.length+
+    " mapped golf course"+
+    (allCourses.length === 1 ? "" : "s")+
+    " found within approximately "+
+    radiusMiles+" miles of "+location.label+".";
+
+  renderCourses();
+
+  updateDashboard();
+
 }
 
+function setSearchBusy(busy){
 
-/* =========================================================
-   MODALS
-   ========================================================= */
+  searching = busy;
 
-function openModal(id){
+  [
+    "courseSearchButton",
+    "gpsButton",
+    "dashboardGPS",
+    "resetButton"
+  ].forEach(id => {
 
-  document
-    .getElementById(id)
-    .classList.add("open");
+    $(id).disabled = busy;
 
-  document.body.style.overflow="hidden";
-
-}
-
-
-function closeModal(id){
-
-  document
-    .getElementById(id)
-    .classList.remove("open");
-
-  document.body.style.overflow="";
+  });
 
 }
 
+function clearCourseResults(){
 
-function closeModalOnBackdrop(event,id){
+  allCourses = [];
 
-  if(event.target.id === id){
+  $("courseResults").replaceChildren();
 
-    closeModal(id);
+  if(markers){
+
+    markers.clearLayers();
+
+  }
+
+  $("moreCoursesButton").hidden = true;
+
+  updateDashboard();
+
+}
+
+async function performCourseSearch(useGPS=false){
+
+  if(searching) return;
+
+  setSearchBusy(true);
+
+  clearCourseResults();
+
+  currentLocation = null;
+
+  $("visitorLocation").textContent =
+    "Locating search area...";
+
+  $("courseStatus").textContent =
+    useGPS
+      ? "Requesting GPS location..."
+      : "Finding your search location...";
+
+  try{
+
+    let location;
+
+    if(useGPS){
+
+      location = await requestGPS();
+
+    }else{
+
+      const zip = $("zipInput").value.trim();
+
+      const city = $("cityInput").value.trim();
+
+      const state = $("stateInput").value;
+
+      if(!zip && !city){
+
+        throw new Error(
+          "Enter a city or ZIP code. "+
+          "Choose a city within the selected state."
+        );
+
+      }
+
+      location = await geocodeLocation(
+        zip || city,
+        state
+      );
+
+    }
+
+    await loadCourses(location);
+
+  }catch(error){
+
+    $("courseStatus").textContent =
+      error.name === "AbortError"
+        ? "The course service timed out. Try a smaller radius."
+        : error.message+
+          " You can also use the external golf course search below.";
+
+    $("visitorLocation").textContent =
+      currentLocation?.label || "Location not available";
+
+    const link = externalLink(
+      "Search Golf Courses on Google Maps",
+      "https://www.google.com/maps/search/?api=1&query="+
+      encodeURIComponent(
+        "golf courses "+
+        (currentLocation?.label ||
+         $("zipInput").value ||
+         $("cityInput").value ||
+         "near me")
+      )
+    );
+
+    $("courseResults").appendChild(link);
+
+  }finally{
+
+    setSearchBusy(false);
 
   }
 
 }
 
+$("courseForm").addEventListener("submit",event => {
 
-document.addEventListener("keydown",function(event){
+  event.preventDefault();
 
-  if(event.key === "Escape"){
+  performCourseSearch(false);
 
-    document
-      .querySelectorAll(".modal.open")
-      .forEach(modal => {
-        closeModal(modal.id);
+});
+
+$("gpsButton").onclick = () => {
+
+  performCourseSearch(true);
+
+};
+
+$("dashboardGPS").onclick = () => {
+
+  $("directory").scrollIntoView();
+
+  performCourseSearch(true);
+
+};
+
+$("resetButton").onclick = () => {
+
+  $("courseForm").reset();
+
+  $("courseFilter").value = "";
+
+  $("accessFilter").value = "all";
+
+  currentLocation = null;
+
+  clearCourseResults();
+
+  if(map && userMarker){
+
+    map.removeLayer(userMarker);
+
+    userMarker = null;
+
+  }
+
+  if(map){
+
+    map.setView([39.5,-98.35],4);
+
+  }
+
+  $("courseStatus").textContent =
+    "Enter a location to discover golf courses.";
+
+  $("visitorLocation").textContent =
+    "Use GPS or enter a city or ZIP code.";
+
+};
+
+function courseDirections(course){
+
+  return "https://www.google.com/maps/dir/?api=1&destination="+
+    encodeURIComponent(course.lat+","+course.lon);
+
+}
+
+function courseSearchURL(course){
+
+  return "https://www.google.com/search?q="+
+    encodeURIComponent(
+      course.name+" "+
+      (course.address || course.lat+","+course.lon)
+    );
+
+}
+
+function createCourseCard(course){
+
+  const card = document.createElement("article");
+
+  card.className = "course-card";
+
+  const badge = document.createElement("div");
+
+  badge.className = "badge";
+
+  badge.textContent =
+    course.access === "public"
+      ? "Marked public"
+      : course.access === "private"
+      ? "Marked private"
+      : "Access not specified";
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = course.name;
+
+  card.append(badge,heading);
+
+  const details = [
+
+    course.address || "Address not available in map data",
+
+    Number.isFinite(course.distance)
+      ? course.distance.toFixed(1)+" miles straight-line"
+      : "",
+
+    course.holes
+      ? course.holes+" holes (mapped information)"
+      : "",
+
+    course.phone
+      ? "Telephone: "+course.phone
+      : ""
+
+  ];
+
+  details.filter(Boolean).forEach(detail => {
+
+    const p = document.createElement("p");
+
+    p.textContent = detail;
+
+    card.appendChild(p);
+
+  });
+
+  const actions = document.createElement("div");
+
+  actions.className = "actions";
+
+  actions.appendChild(
+    externalLink(
+      "Directions ↗",
+      courseDirections(course),
+      "gold-button"
+    )
+  );
+
+  if(course.website){
+
+    actions.appendChild(
+      externalLink(
+        "Course Website ↗",
+        course.website
+      )
+    );
+
+  }else{
+
+    actions.appendChild(
+      externalLink(
+        "Find Website ↗",
+        courseSearchURL(course)
+      )
+    );
+
+  }
+
+  if(course.phone){
+
+    const telephone = course.phone.replace(
+      /[^\d+]/g,""
+    );
+
+    if(telephone){
+
+      const call = document.createElement("a");
+
+      call.href = "tel:"+telephone;
+      call.textContent = "Call Course";
+      call.className = "secondary-button";
+
+      actions.appendChild(call);
+
+    }
+
+  }
+
+  const saved = getList("favorites").some(
+    item => item.id === course.id
+  );
+
+  actions.appendChild(
+    actionButton(
+      saved ? "★ Saved" : "☆ Favorite",
+      () => toggleFavorite(course)
+    )
+  );
+
+  actions.appendChild(
+    actionButton("Create Mixer",() => {
+
+      $("mixerCourse").value = course.name;
+
+      $("mixers").scrollIntoView();
+
+    })
+  );
+
+  actions.appendChild(
+    actionButton("Course Weather",() => {
+
+      $("weather").scrollIntoView();
+
+      loadWeather({
+        lat:course.lat,
+        lon:course.lon,
+        label:course.name
       });
 
+    })
+  );
+
+  actions.appendChild(
+    actionButton("Scorecard",() => {
+
+      $("scoreCourse").value = course.name;
+
+      $("scorecard").scrollIntoView();
+
+    })
+  );
+
+  card.appendChild(actions);
+
+  return card;
+
+}
+
+function renderCourses(){
+
+  const query = $("courseFilter").value
+    .trim().toLowerCase();
+
+  const access = $("accessFilter").value;
+
+  const list = allCourses.filter(course =>
+
+    (!query || course.name.toLowerCase().includes(query)) &&
+
+    (access === "all" || course.access === access)
+
+  );
+
+  const displayed = list.slice(0,displayLimit);
+
+  $("courseResults").replaceChildren();
+
+  if(markers){
+
+    markers.clearLayers();
+
+  }
+
+  if(!list.length){
+
+    emptyMessage(
+      $("courseResults"),
+      allCourses.length
+        ? "No courses match these filters."
+        : "No mapped courses found. Try a larger radius or another location."
+    );
+
+  }
+
+  displayed.forEach(course => {
+
+    $("courseResults").appendChild(
+      createCourseCard(course)
+    );
+
+  });
+
+  if(map && markers){
+
+    const bounds = [];
+
+    list.slice(0,500).forEach(course => {
+
+      const marker = L.circleMarker(
+        [course.lat,course.lon],
+        {
+          radius:8,
+          color:"#FFFFFF",
+          weight:2,
+          fillColor:"#D4AF37",
+          fillOpacity:1
+        }
+      ).addTo(markers);
+
+      const popup = document.createElement("div");
+
+      const name = document.createElement("strong");
+
+      name.textContent = course.name;
+
+      const distance = document.createElement("p");
+
+      distance.textContent =
+        course.distance.toFixed(1)+" miles straight-line";
+
+      popup.append(
+        name,
+        distance,
+        externalLink(
+          "Driving directions",
+          courseDirections(course),
+          ""
+        )
+      );
+
+      marker.bindPopup(popup);
+
+      bounds.push([course.lat,course.lon]);
+
+    });
+
+    if(currentLocation){
+
+      bounds.push([
+        currentLocation.lat,
+        currentLocation.lon
+      ]);
+
+    }
+
+    if(bounds.length > 1){
+
+      map.fitBounds(bounds,{
+        padding:[30,30],
+        maxZoom:13
+      });
+
+    }
+
+  }
+
+  $("moreCoursesButton").hidden =
+    displayed.length >= list.length;
+
+  $("moreCoursesButton").textContent =
+    "Show More Courses ("+
+    displayed.length+" of "+list.length+")";
+
+}
+
+$("courseFilter").addEventListener("input",() => {
+
+  displayLimit = 24;
+
+  renderCourses();
+
+});
+
+$("accessFilter").addEventListener("change",() => {
+
+  displayLimit = 24;
+
+  renderCourses();
+
+});
+
+$("moreCoursesButton").onclick = () => {
+
+  displayLimit += 24;
+
+  renderCourses();
+
+};
+
+/* FAVORITE COURSES */
+
+function toggleFavorite(course){
+
+  let favorites = getList("favorites");
+
+  const exists = favorites.some(
+    item => item.id === course.id
+  );
+
+  if(exists){
+
+    favorites = favorites.filter(
+      item => item.id !== course.id
+    );
+
+  }else{
+
+    favorites.push(course);
+
+  }
+
+  if(writeData("favorites",favorites)){
+
+    showToast(
+      exists
+        ? "Course removed from favorites."
+        : "Course added to favorites."
+    );
+
+    renderFavorites();
+
+    if(allCourses.length){
+
+      renderCourses();
+
+    }
+
+    updateDashboard();
+
+  }
+
+}
+
+function renderFavorites(){
+
+  $("favoriteCourses").replaceChildren();
+
+  const favorites = getList("favorites");
+
+  if(!favorites.length){
+
+    emptyMessage(
+      $("favoriteCourses"),
+      "No favorites yet. Select Favorite on a golf course listing."
+    );
+
+    return;
+
+  }
+
+  favorites.forEach(course => {
+
+    const savedCourse = {
+      ...course,
+      distance:currentLocation
+        ? distanceMiles(
+            currentLocation.lat,
+            currentLocation.lon,
+            course.lat,
+            course.lon
+          )
+        : null
+    };
+
+    $("favoriteCourses").appendChild(
+      createCourseCard(savedCourse)
+    );
+
+  });
+
+}
+
+/* WEATHER */
+
+function weatherDescription(code){
+
+  if(code === 0) return ["☀️","Clear"];
+
+  if(code === 1) return ["🌤️","Mostly clear"];
+
+  if(code === 2) return ["⛅","Partly cloudy"];
+
+  if(code === 3) return ["☁️","Overcast"];
+
+  if(code === 45 || code === 48){
+
+    return ["🌫️","Fog"];
+
+  }
+
+  if(code >= 51 && code <= 57){
+
+    return ["🌦️","Drizzle"];
+
+  }
+
+  if(code >= 61 && code <= 67){
+
+    return ["🌧️","Rain"];
+
+  }
+
+  if(code >= 71 && code <= 77){
+
+    return ["❄️","Snow"];
+
+  }
+
+  if(code >= 80 && code <= 82){
+
+    return ["🌧️","Rain showers"];
+
+  }
+
+  if(code >= 85 && code <= 86){
+
+    return ["❄️","Snow showers"];
+
+  }
+
+  if(code >= 95){
+
+    return ["⛈️","Thunderstorms"];
+
+  }
+
+  return ["🌤️","Conditions unavailable"];
+
+}
+
+function compassDirection(degrees){
+
+  if(!Number.isFinite(degrees)) return "—";
+
+  const directions = [
+    "N","NNE","NE","ENE",
+    "E","ESE","SE","SSE",
+    "S","SSW","SW","WSW",
+    "W","WNW","NW","NNW"
+  ];
+
+  return directions[
+    Math.round(degrees/22.5)%16
+  ];
+
+}
+
+function weatherValue(value,suffix=""){
+
+  return Number.isFinite(value)
+    ? Math.round(value)+suffix
+    : "—";
+
+}
+
+function addWeatherCard(icon,label,value,detail=""){
+
+  const card = document.createElement("div");
+
+  card.className = "weather-card";
+
+  card.innerHTML = `
+    <div class="weather-icon">${escapeHTML(icon)}</div>
+    <div class="small">${escapeHTML(label)}</div>
+    <div class="weather-value">${escapeHTML(value)}</div>
+    <div>${escapeHTML(detail)}</div>
+  `;
+
+  $("weatherCurrent").appendChild(card);
+
+}
+
+async function loadWeather(location){
+
+  const requestID = ++weatherRequest;
+
+  $("weatherStatus").textContent =
+    "Loading weather for "+location.label+"...";
+
+  $("weatherCurrent").replaceChildren();
+
+  $("weatherForecast").replaceChildren();
+
+  try{
+
+    const units = $("weatherUnits").value;
+
+    const imperial = units === "fahrenheit";
+
+    const url = new URL(
+      "https://api.open-meteo.com/v1/forecast"
+    );
+
+    url.searchParams.set("latitude",location.lat);
+    url.searchParams.set("longitude",location.lon);
+
+    url.searchParams.set(
+      "current",
+      "temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
+    );
+
+    url.searchParams.set(
+      "daily",
+      "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"
+    );
+
+    url.searchParams.set("temperature_unit",units);
+
+    url.searchParams.set(
+      "wind_speed_unit",
+      imperial ? "mph" : "kmh"
+    );
+
+    url.searchParams.set("timezone","auto");
+
+    url.searchParams.set("forecast_days","7");
+
+    const data = await fetchJSON(url.toString());
+
+    if(requestID !== weatherRequest) return;
+
+    const current = data.current || {};
+
+    const daily = data.daily || {};
+
+    const temperatureSuffix = imperial ? "°F" : "°C";
+
+    const windSuffix = imperial ? " mph" : " km/h";
+
+    const [icon,description] = weatherDescription(
+      current.weather_code
+    );
+
+    $("weatherStatus").textContent =
+      location.label+" — "+
+      (current.time || "").replace("T"," ")+
+      " local forecast time";
+
+    addWeatherCard(
+      icon,
+      "Current Temperature",
+      weatherValue(
+        current.temperature_2m,
+        temperatureSuffix
+      ),
+      description
+    );
+
+    addWeatherCard(
+      "💨",
+      "Wind",
+      weatherValue(
+        current.wind_speed_10m,
+        windSuffix
+      ),
+      compassDirection(
+        current.wind_direction_10m
+      )+" · Gusts "+
+      weatherValue(
+        current.wind_gusts_10m,
+        windSuffix
+      )
+    );
+
+    addWeatherCard(
+      "🌡️",
+      "Feels Like",
+      weatherValue(
+        current.apparent_temperature,
+        temperatureSuffix
+      )
+    );
+
+    addWeatherCard(
+      "💧",
+      "Humidity",
+      weatherValue(
+        current.relative_humidity_2m,
+        "%"
+      )
+    );
+
+    (daily.time || []).forEach((date,index) => {
+
+      const [dayIcon,dayDescription] =
+        weatherDescription(
+          daily.weather_code[index]
+        );
+
+      const day = new Date(
+        date+"T12:00:00"
+      ).toLocaleDateString(
+        "en-US",
+        {weekday:"short"}
+      );
+
+      const card = document.createElement("div");
+
+      card.className = "forecast-card";
+
+      card.innerHTML = `
+        <strong>${escapeHTML(day)}</strong>
+        <div style="font-size:28px">${dayIcon}</div>
+        <div class="small">${escapeHTML(dayDescription)}</div>
+        <div>
+          ${weatherValue(daily.temperature_2m_max[index],temperatureSuffix)}
+          /
+          ${weatherValue(daily.temperature_2m_min[index],temperatureSuffix)}
+        </div>
+        <div class="small">
+          Rain: ${weatherValue(daily.precipitation_probability_max[index],"%")}
+        </div>
+        <div class="small">
+          Wind: ${weatherValue(daily.wind_speed_10m_max[index],windSuffix)}
+        </div>
+      `;
+
+      $("weatherForecast").appendChild(card);
+
+    });
+
+  }catch(error){
+
+    if(requestID !== weatherRequest) return;
+
+    $("weatherStatus").textContent =
+      "Weather information is temporarily unavailable. "+
+      "Please try again or visit the National Weather Service.";
+
+  }
+
+}
+
+$("weatherForm").addEventListener("submit",async event => {
+
+  event.preventDefault();
+
+  const query = $("weatherCity").value.trim();
+
+  if(!query){
+
+    showToast("Enter a city and state or ZIP code.");
+
+    return;
+
+  }
+
+  $("weatherStatus").textContent =
+    "Finding weather location...";
+
+  try{
+
+    const location = await geocodeLocation(query);
+
+    await loadWeather(location);
+
+  }catch(error){
+
+    $("weatherStatus").textContent = error.message;
+
   }
 
 });
 
+$("weatherGPS").onclick = async () => {
 
-/* =========================================================
-   COURSE SEARCH
-   ========================================================= */
+  $("weatherStatus").textContent =
+    "Requesting GPS location...";
 
-function searchCourses(){
+  try{
 
-  const search =
-    document
-      .getElementById("course-search")
-      .value
-      .trim()
-      .toLowerCase();
+    await loadWeather(await requestGPS());
 
-  const zip =
-    document
-      .getElementById("zip-input")
-      .value
-      .trim();
+  }catch(error){
 
-  const state =
-    document
-      .getElementById("state-input")
-      .value;
+    $("weatherStatus").textContent = error.message;
 
-  const filtered =
-    courseDatabase.filter(course => {
+  }
 
-      const nameMatch =
-        !search ||
-        course.name.toLowerCase().includes(search) ||
-        course.city.toLowerCase().includes(search);
+};
 
-      const zipMatch =
-        !zip ||
-        course.zip === zip;
+$("weatherSelected").onclick = () => {
 
-      const stateMatch =
-        !state ||
-        course.state === state;
+  if(!currentLocation){
 
-      return (
-        nameMatch &&
-        zipMatch &&
-        stateMatch
+    showToast("Search for golf courses first.");
+
+    return;
+
+  }
+
+  loadWeather(currentLocation);
+
+};
+
+/* GOLF INVITATIONS */
+
+function formatDate(date){
+
+  if(!date) return "";
+
+  return new Date(
+    date+"T12:00:00"
+  ).toLocaleDateString(
+    "en-US",
+    {
+      weekday:"long",
+      month:"long",
+      day:"numeric",
+      year:"numeric"
+    }
+  );
+
+}
+
+function formatTime(time){
+
+  if(!time) return "";
+
+  const [hour,minute] = time.split(":").map(Number);
+
+  return (hour%12 || 12)+":"+
+    String(minute).padStart(2,"0")+
+    (hour >= 12 ? " PM" : " AM");
+
+}
+
+function saveEvent(type,title,text){
+
+  const events = getList("events");
+
+  events.unshift({
+    id:makeID(),
+    type,
+    title,
+    text,
+    created:new Date().toISOString()
+  });
+
+  if(writeData("events",events)){
+
+    renderEvents();
+
+    updateDashboard();
+
+    return true;
+
+  }
+
+  return false;
+
+}
+
+$("mixerForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const title = $("mixerTitle").value.trim();
+
+  const course = $("mixerCourse").value.trim();
+
+  const date = $("mixerDate").value;
+
+  const time = $("mixerTime").value;
+
+  if(!title || !course){
+
+    showToast("Enter an event title and golf course.");
+
+    return;
+
+  }
+
+  if(date < today()){
+
+    showToast("Please select a current or future date.");
+
+    return;
+
+  }
+
+  const lines = [
+    "⛳ YOU'RE INVITED TO A GOLF MIXER!",
+    "",
+    title,
+    "",
+    "Golf course: "+course,
+    "Date: "+formatDate(date),
+    "Tee time: "+formatTime(time),
+    "Format: "+$("mixerFormat").value,
+    "Group size: "+$("mixerPlayers").value,
+    "Playing level: "+$("mixerSkill").value
+  ];
+
+  if($("mixerHost").value.trim()){
+
+    lines.push(
+      "Host: "+$("mixerHost").value.trim()
+    );
+
+  }
+
+  if($("mixerNotes").value.trim()){
+
+    lines.push(
+      "",
+      $("mixerNotes").value.trim()
+    );
+
+  }
+
+  lines.push(
+    "",
+    "Please reply to the person who shared this invitation to confirm your participation.",
+    "",
+    "Created with GolfMixer.com",
+    "The Gold Standard for the Golf Community",
+    "https://golfmixer.com/"
+  );
+
+  mixerInvitation = lines.join("\n");
+
+  $("mixerPreview").value = mixerInvitation;
+
+  [
+    "copyMixerButton",
+    "shareMixerButton",
+    "emailMixerButton"
+  ].forEach(id => $(id).disabled = false);
+
+  const saved = saveEvent(
+    "Golf Mixer",
+    title,
+    mixerInvitation
+  );
+
+  showToast(
+    saved
+      ? "Golf invitation created and saved."
+      : "Invitation created. Copy it to keep a record."
+  );
+
+});
+
+$("copyMixerButton").onclick = () =>
+  copyText(mixerInvitation);
+
+$("shareMixerButton").onclick = () =>
+  shareText(mixerInvitation,"GolfMixer Invitation");
+
+$("emailMixerButton").onclick = () =>
+  emailText("Golf Mixer Invitation",mixerInvitation);
+
+/* SOCIAL INVITATIONS */
+
+$("socialForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const title = $("socialTitle").value.trim();
+
+  const venue = $("socialVenue").value.trim();
+
+  const date = $("socialDate").value;
+
+  if(!title || !venue){
+
+    showToast("Enter an event title and venue.");
+
+    return;
+
+  }
+
+  if(date < today()){
+
+    showToast("Please select a current or future date.");
+
+    return;
+
+  }
+
+  const lines = [
+    "🍽️ YOU'RE INVITED TO THE 19TH HOLE!",
+    "",
+    title,
+    "",
+    "Venue: "+venue,
+    "Date: "+formatDate(date),
+    "Time: "+formatTime($("socialTime").value),
+    "Activity: "+$("socialType").value
+  ];
+
+  if($("socialHost").value.trim()){
+
+    lines.push(
+      "Host: "+$("socialHost").value.trim()
+    );
+
+  }
+
+  if($("socialNotes").value.trim()){
+
+    lines.push(
+      "",
+      $("socialNotes").value.trim()
+    );
+
+  }
+
+  lines.push(
+    "",
+    "Please reply to the person who shared this invitation to confirm attendance.",
+    "",
+    "The 19th Hole at GolfMixer.com",
+    "https://golfmixer.com/"
+  );
+
+  socialInvitation = lines.join("\n");
+
+  $("socialPreview").value = socialInvitation;
+
+  [
+    "copySocialButton",
+    "shareSocialButton",
+    "emailSocialButton"
+  ].forEach(id => $(id).disabled = false);
+
+  const saved = saveEvent(
+    "19th Hole",
+    title,
+    socialInvitation
+  );
+
+  showToast(
+    saved
+      ? "Social invitation created and saved."
+      : "Invitation created. Copy it to keep a record."
+  );
+
+});
+
+$("copySocialButton").onclick = () =>
+  copyText(socialInvitation);
+
+$("shareSocialButton").onclick = () =>
+  shareText(socialInvitation,"19th Hole Invitation");
+
+$("emailSocialButton").onclick = () =>
+  emailText("19th Hole Invitation",socialInvitation);
+
+function renderEvents(){
+
+  const events = getList("events");
+
+  $("savedEvents").replaceChildren();
+
+  if(!events.length){
+
+    emptyMessage(
+      $("savedEvents"),
+      "Your saved invitations will appear here."
+    );
+
+    return;
+
+  }
+
+  events.forEach(event => {
+
+    const card = document.createElement("article");
+
+    card.className = "event-card";
+
+    const badge = document.createElement("div");
+
+    badge.className = "badge";
+    badge.textContent = event.type;
+
+    const title = document.createElement("h3");
+
+    title.textContent = event.title;
+
+    const content = document.createElement("pre");
+
+    content.textContent = event.text;
+
+    const actions = document.createElement("div");
+
+    actions.className = "actions";
+
+    actions.append(
+      actionButton(
+        "Copy",
+        () => copyText(event.text)
+      ),
+      actionButton(
+        "Share",
+        () => shareText(event.text,event.title)
+      ),
+      actionButton(
+        "Delete",
+        () => {
+
+          if(!confirm("Delete this saved invitation?")){
+
+            return;
+
+          }
+
+          if(writeData(
+            "events",
+            getList("events").filter(
+              item => item.id !== event.id
+            )
+          )){
+
+            renderEvents();
+
+            updateDashboard();
+
+          }
+
+        }
+      )
+    );
+
+    card.append(badge,title,content,actions);
+
+    $("savedEvents").appendChild(card);
+
+  });
+
+}
+
+/* PERSONAL PROFILE */
+
+const profileFields = [
+  "profileName",
+  "profileLocation",
+  "profileSkill",
+  "profileHandicap",
+  "profileCourse",
+  "profileAvailability",
+  "profileBio"
+];
+
+function restoreProfile(){
+
+  const profile = readData("profile",{});
+
+  profileFields.forEach(id => {
+
+    if(typeof profile?.[id] === "string"){
+
+      $(id).value = profile[id];
+
+    }
+
+  });
+
+}
+
+$("profileForm").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  const profile = {};
+
+  profileFields.forEach(id => {
+
+    profile[id] = $(id).value.trim();
+
+  });
+
+  if(!profile.profileName){
+
+    showToast("Enter your name or nickname.");
+
+    return;
+
+  }
+
+  if(writeData("profile",profile)){
+
+    showToast("Your personal golf profile was saved.");
+
+  }
+
+});
+
+$("shareProfileButton").onclick = () => {
+
+  const name = $("profileName").value.trim();
+
+  if(!name){
+
+    showToast("Enter your name first.");
+
+    return;
+
+  }
+
+  const text = [
+    "⛳ My GolfMixer Profile",
+    "",
+    "Name: "+name,
+    "Location: "+$("profileLocation").value,
+    "Playing level: "+$("profileSkill").value,
+    "Handicap: "+(
+      $("profileHandicap").value || "Not specified"
+    ),
+    "Favorite course: "+$("profileCourse").value,
+    "Availability: "+$("profileAvailability").value,
+    "",
+    $("profileBio").value,
+    "",
+    "Let's play golf!",
+    "https://golfmixer.com/"
+  ].join("\n");
+
+  shareText(text,"My GolfMixer Profile");
+
+};
+
+/* DIGITAL SCORECARD */
+
+function updatePlayerFields(){
+
+  const count = Number($("playerCount").value);
+
+  for(let index=1;index<=4;index++){
+
+    $("player"+index).parentElement.hidden =
+      index > count;
+
+  }
+
+}
+
+$("playerCount").addEventListener(
+  "change",
+  updatePlayerFields
+);
+
+$("scoreSetup").addEventListener("submit",event => {
+
+  event.preventDefault();
+
+  if(activeRound && !activeRound.saved){
+
+    if(!confirm(
+      "Start a new scorecard and replace the current unsaved round?"
+    )){
+
+      return;
+
+    }
+
+  }
+
+  const course = $("scoreCourse").value.trim();
+
+  if(!course){
+
+    showToast("Enter the golf course name.");
+
+    return;
+
+  }
+
+  const holes = Number($("holeCount").value);
+
+  const count = Number($("playerCount").value);
+
+  const players = [];
+
+  for(let index=1;index<=count;index++){
+
+    players.push(
+      $("player"+index).value.trim() ||
+      "Player "+index
+    );
+
+  }
+
+  activeRound = {
+    id:makeID(),
+    course,
+    date:$("scoreDate").value,
+    holes,
+    players,
+    saved:false
+  };
+
+  renderScorecard();
+
+});
+
+function renderScorecard(){
+
+  if(!activeRound) return;
+
+  $("activeScorecard").hidden = false;
+
+  $("activeRoundTitle").textContent =
+    activeRound.course+" — "+
+    activeRound.holes+" Holes";
+
+  const table = $("scoreTable");
+
+  table.replaceChildren();
+
+  const header = document.createElement("thead");
+
+  const headingRow = document.createElement("tr");
+
+  ["Hole","Par",...activeRound.players].forEach(name => {
+
+    const th = document.createElement("th");
+
+    th.textContent = name;
+    th.scope = "col";
+
+    headingRow.appendChild(th);
+
+  });
+
+  header.appendChild(headingRow);
+
+  table.appendChild(header);
+
+  const body = document.createElement("tbody");
+
+  for(let hole=1;hole<=activeRound.holes;hole++){
+
+    const row = document.createElement("tr");
+
+    const holeCell = document.createElement("th");
+
+    holeCell.scope = "row";
+    holeCell.textContent = hole;
+
+    row.appendChild(holeCell);
+
+    const parCell = document.createElement("td");
+
+    const par = document.createElement("input");
+
+    par.type = "number";
+    par.min = "1";
+    par.max = "7";
+    par.step = "1";
+    par.id = "par-"+hole;
+
+    par.setAttribute(
+      "aria-label",
+      "Par for hole "+hole
+    );
+
+    par.addEventListener("input",scoreChanged);
+
+    parCell.appendChild(par);
+
+    row.appendChild(parCell);
+
+    activeRound.players.forEach((name,index) => {
+
+      const cell = document.createElement("td");
+
+      const input = document.createElement("input");
+
+      input.type = "number";
+      input.min = "1";
+      input.max = "99";
+      input.step = "1";
+
+      input.id = "score-"+hole+"-"+index;
+
+      input.setAttribute(
+        "aria-label",
+        name+" strokes for hole "+hole
+      );
+
+      input.addEventListener("input",scoreChanged);
+
+      cell.appendChild(input);
+
+      row.appendChild(cell);
+
+    });
+
+    body.appendChild(row);
+
+  }
+
+  table.appendChild(body);
+
+  const footer = document.createElement("tfoot");
+
+  const totalRow = document.createElement("tr");
+
+  const label = document.createElement("th");
+
+  label.textContent = "TOTAL";
+
+  totalRow.appendChild(label);
+
+  const totalPar = document.createElement("td");
+
+  totalPar.id = "totalPar";
+  totalPar.className = "score-total";
+  totalPar.textContent = "—";
+
+  totalRow.appendChild(totalPar);
+
+  activeRound.players.forEach((name,index) => {
+
+    const cell = document.createElement("td");
+
+    cell.id = "totalScore-"+index;
+    cell.className = "score-total";
+    cell.textContent = "—";
+
+    totalRow.appendChild(cell);
+
+  });
+
+  footer.appendChild(totalRow);
+
+  const relativeRow = document.createElement("tr");
+
+  const relativeLabel = document.createElement("th");
+
+  relativeLabel.textContent = "To Par";
+
+  relativeRow.appendChild(relativeLabel);
+
+  relativeRow.appendChild(
+    document.createElement("td")
+  );
+
+  activeRound.players.forEach((name,index) => {
+
+    const cell = document.createElement("td");
+
+    cell.id = "relativeScore-"+index;
+    cell.textContent = "—";
+
+    relativeRow.appendChild(cell);
+
+  });
+
+  footer.appendChild(relativeRow);
+
+  table.appendChild(footer);
+
+  $("scoreStatus").textContent =
+    "Enter scores as you play.";
+
+  $("saveRoundButton").disabled = false;
+
+}
+
+function validInteger(input,min,max){
+
+  if(!input || input.value === "") return null;
+
+  const number = Number(input.value);
+
+  return Number.isInteger(number) &&
+    number >= min &&
+    number <= max
+      ? number
+      : null;
+
+}
+
+function readScorecard(){
+
+  if(!activeRound) return null;
+
+  const pars = [];
+
+  const scores = activeRound.players.map(() => []);
+
+  for(let hole=1;hole<=activeRound.holes;hole++){
+
+    pars.push(
+      validInteger($("par-"+hole),1,7)
+    );
+
+    activeRound.players.forEach((name,index) => {
+
+      scores[index].push(
+        validInteger(
+          $("score-"+hole+"-"+index),
+          1,
+          99
+        )
       );
 
     });
 
-  renderCourses(filtered);
-
-  document
-    .getElementById("search-status")
-    .textContent =
-      `Showing ${filtered.length} course(s) matching your search.`;
-
-}
-
-
-function resetCourseSearch(){
-
-  document.getElementById("course-search").value="";
-  document.getElementById("zip-input").value="";
-  document.getElementById("state-input").value="";
-
-  renderCourses(courseDatabase);
-
-  document
-    .getElementById("search-status")
-    .textContent =
-      "Showing featured courses.";
-
-}
-
-
-function showAllCourses(){
-
-  resetCourseSearch();
-
-}
-
-
-/* =========================================================
-   GPS COURSE SEARCH
-   ========================================================= */
-
-function useGPSLocation(){
-
-  if(!navigator.geolocation){
-
-    showToast(
-      "Your browser does not support location services."
-    );
-
-    return;
-
   }
 
-  const status =
-    document.getElementById("search-status");
+  return {pars,scores};
 
-  status.textContent =
-    "Requesting your location…";
+}
 
-  navigator.geolocation.getCurrentPosition(
+function scoreChanged(){
 
-    function(position){
+  if(!activeRound) return;
 
-      const lat =
-        position.coords.latitude;
+  activeRound.saved = false;
 
-      const lon =
-        position.coords.longitude;
+  $("saveRoundButton").disabled = false;
 
-      const locationText =
-        `GPS location available (${lat.toFixed(3)}, ${lon.toFixed(3)})`;
+  const data = readScorecard();
 
-      document
-        .getElementById("visitor-location")
-        .textContent =
-          locationText;
-
-      const sorted =
-        courseDatabase
-          .map(course => ({
-            ...course,
-            distance:
-              distanceMiles(
-                lat,
-                lon,
-                course.lat,
-                course.lon
-              )
-          }))
-          .sort(
-            (a,b) =>
-              a.distance -
-              b.distance
-          );
-
-      renderCourses(sorted);
-
-      status.textContent =
-        `Courses sorted by approximate distance from your selected GPS location.`;
-
-      showToast(
-        "GPS search completed."
-      );
-
-    },
-
-    function(error){
-
-      let message =
-        "Location access was not available.";
-
-      if(error.code === 1){
-        message =
-          "Location permission was denied.";
-      }
-
-      if(error.code === 2){
-        message =
-          "Your location could not be determined.";
-      }
-
-      if(error.code === 3){
-        message =
-          "Location request timed out.";
-      }
-
-      status.textContent = message;
-
-      showToast(message);
-
-    },
-
-    {
-      enableHighAccuracy:false,
-      timeout:10000,
-      maximumAge:300000
-    }
-
+  const totalPar = data.pars.reduce(
+    (sum,value) => sum+(value || 0),0
   );
 
-}
+  $("totalPar").textContent =
+    totalPar || "—";
 
+  data.scores.forEach((scores,index) => {
 
-function distanceMiles(
-  lat1,
-  lon1,
-  lat2,
-  lon2
-){
-
-  const earthRadius = 3958.8;
-
-  const dLat =
-    toRadians(lat2-lat1);
-
-  const dLon =
-    toRadians(lon2-lon1);
-
-  const a =
-    Math.sin(dLat/2) *
-    Math.sin(dLat/2) +
-    Math.cos(toRadians(lat1)) *
-    Math.cos(toRadians(lat2)) *
-    Math.sin(dLon/2) *
-    Math.sin(dLon/2);
-
-  const c =
-    2 *
-    Math.atan2(
-      Math.sqrt(a),
-      Math.sqrt(1-a)
+    const total = scores.reduce(
+      (sum,value) => sum+(value || 0),0
     );
 
-  return earthRadius*c;
+    $("totalScore-"+index).textContent =
+      total || "—";
 
-}
+    let relative = 0;
+    let completed = 0;
 
+    scores.forEach((score,hole) => {
 
-function toRadians(value){
+      if(score !== null &&
+         data.pars[hole] !== null){
 
-  return value *
-    Math.PI /
-    180;
+        relative += score-data.pars[hole];
 
-}
+        completed++;
 
+      }
 
-/* =========================================================
-   COURSE RENDER
-   ========================================================= */
+    });
 
-function renderCourses(courses){
-
-  const container =
-    document.getElementById(
-      "course-results"
-    );
-
-  container.innerHTML="";
-
-  if(!courses.length){
-
-    container.innerHTML = `
-      <div class="col-span-full empty-state">
-        <p class="text-xl font-bold text-white">
-          No courses found.
-        </p>
-
-        <p class="mt-2">
-          Try another ZIP code, state or course name.
-        </p>
-
-        <button
-          onclick="resetCourseSearch()"
-          class="gold-button px-5 py-2 rounded-lg mt-4">
-          Reset Search
-        </button>
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  courses.forEach(course => {
-
-    const card =
-      document.createElement("article");
-
-    card.className =
-      "golf-card-bg border-2 border-[#1E4D32] p-6 rounded-xl shadow-md hover:border-[#D4AF37] transition flex flex-col justify-between gap-4";
-
-
-    const distanceHTML =
-      typeof course.distance === "number"
-      ?
-      `<span class="text-xs text-green-300 font-bold">
-        ${course.distance.toFixed(1)} miles away
-       </span>`
-      :
-      "";
-
-
-    card.innerHTML = `
-
-      <div>
-
-        <div class="flex justify-between items-start gap-2 mb-3">
-
-          <span class="badge">
-            ${escapeHTML(course.type)}
-          </span>
-
-          <span class="text-xs text-yellow-300 font-bold">
-            ${escapeHTML(course.rating)}
-          </span>
-
-        </div>
-
-        <h3 class="text-2xl font-extrabold gold-text">
-          ${escapeHTML(course.name)}
-        </h3>
-
-        <p class="text-gray-300 font-semibold mt-1">
-          ${escapeHTML(course.city)}, ${escapeHTML(course.state)}
-          ${escapeHTML(course.zip)}
-        </p>
-
-        <div class="mt-2">
-          ${distanceHTML}
-        </div>
-
-      </div>
-
-
-      <div class="pt-3 border-t border-[#1E4D32] flex justify-between items-center gap-3">
-
-        <span class="text-sm font-bold text-gray-400">
-          ${course.holes} Holes
-        </span>
-
-        <a
-          href="${escapeAttribute(course.url)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="gold-button px-4 py-2 rounded-lg text-sm inline-flex items-center gap-1">
-          Official Site ↗
-        </a>
-
-      </div>
-
-    `;
-
-    container.appendChild(card);
+    $("relativeScore-"+index).textContent =
+      completed
+        ? (
+            relative > 0
+              ? "+"+relative
+              : relative === 0
+              ? "E"
+              : String(relative)
+          )+" ("+completed+")"
+        : "—";
 
   });
 
+  $("scoreStatus").textContent =
+    "Totals update automatically. "+
+    "Numbers in parentheses indicate holes scored against par.";
+
 }
 
+function completeScorecard(){
 
-/* =========================================================
-   PROFILE CREATION
-   ========================================================= */
+  const data = readScorecard();
 
-async function createGolferProfile(event){
+  if(!data) return null;
 
-  event.preventDefault();
-
-  const name =
-    cleanText(
-      document.getElementById("prof-name").value
+  const complete =
+    data.pars.every(value => value !== null) &&
+    data.scores.every(scores =>
+      scores.every(value => value !== null)
     );
 
-  const handicap =
-    cleanText(
-      document.getElementById("prof-handicap").value
-    );
-
-  const course =
-    cleanText(
-      document.getElementById("prof-course").value
-    );
-
-  const location =
-    cleanText(
-      document.getElementById("prof-location").value
-    );
-
-  const bio =
-    cleanText(
-      document.getElementById("prof-bio").value
-    );
-
-  const photoInput =
-    document.getElementById("prof-photo");
-
-
-  if(
-    !name ||
-    !handicap ||
-    !course ||
-    !location
-  ){
+  if(!complete){
 
     showToast(
-      "Please complete the required profile fields."
+      "Complete all hole pars and player scores before saving."
     );
 
-    return;
+    return null;
 
   }
 
+  const totalPar = data.pars.reduce(
+    (sum,value) => sum+value,0
+  );
 
-  let photo =
-    "https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=300&q=80";
+  const totals = data.scores.map(scores =>
+    scores.reduce((sum,value) => sum+value,0)
+  );
 
-
-  if(
-    photoInput.files &&
-    photoInput.files[0]
-  ){
-
-    const file =
-      photoInput.files[0];
-
-    if(file.size > 2 * 1024 * 1024){
-
-      showToast(
-        "Please choose a photo smaller than 2 MB."
-      );
-
-      return;
-
-    }
-
-    try{
-
-      photo =
-        await compressImage(file);
-
-    }catch(error){
-
-      showToast(
-        "The photo could not be processed."
-      );
-
-      return;
-
-    }
-
-  }
-
-
-  const profile = {
-
-    id:
-      "profile-" +
-      Date.now(),
-
-    name,
-    handicap,
-    course,
-    location,
-    bio,
-
-    photo,
-
-    createdAt:
-      Date.now()
-
+  return {
+    ...activeRound,
+    pars:data.pars,
+    scores:data.scores,
+    totalPar,
+    totals,
+    saved:true
   };
 
+}
 
-  golferProfiles.unshift(profile);
+$("saveRoundButton").onclick = () => {
 
-  activeUserProfile = profile;
+  const round = completeScorecard();
 
+  if(!round) return;
 
-  writeStorage(
-    STORAGE.profiles,
-    golferProfiles
+  const rounds = getList("rounds").filter(
+    item => item.id !== round.id
   );
 
-  writeStorage(
-    STORAGE.activeProfile,
-    activeUserProfile
+  rounds.unshift(round);
+
+  if(writeData("rounds",rounds)){
+
+    activeRound.saved = true;
+
+    $("saveRoundButton").disabled = true;
+
+    $("scoreStatus").textContent =
+      "Completed round saved successfully.";
+
+    renderStatistics();
+
+    updateDashboard();
+
+    showToast("Your golf round has been saved.");
+
+  }
+
+};
+
+function scorecardText(){
+
+  if(!activeRound) return "";
+
+  const data = readScorecard();
+
+  const lines = [
+    "GolfMixer.com — Golf Scorecard",
+    activeRound.course,
+    activeRound.date,
+    "",
+    ["Hole","Par",...activeRound.players].join(" | ")
+  ];
+
+  for(let index=0;index<activeRound.holes;index++){
+
+    lines.push([
+      index+1,
+      data.pars[index] ?? "—",
+      ...data.scores.map(scores =>
+        scores[index] ?? "—"
+      )
+    ].join(" | "));
+
+  }
+
+  lines.push(
+    "",
+    "Totals: "+
+    data.scores.map((scores,index) =>
+
+      activeRound.players[index]+": "+
+      scores.reduce(
+        (sum,value) => sum+(value || 0),0
+      )
+
+    ).join(" | "),
+    "",
+    "https://golfmixer.com/"
   );
 
-
-  document
-    .getElementById("profile-form")
-    .reset();
-
-
-  autoFillUserForms();
-
-  renderProfiles();
-
-  updateCounters();
-
-  showToast(
-    `Welcome ${name}! Your golfer profile is saved on this browser.`
-  );
+  return lines.join("\n");
 
 }
 
+$("copyScoreButton").onclick = () => {
 
-function compressImage(file){
+  copyText(scorecardText());
 
-  return new Promise(
-    function(resolve,reject){
+};
 
-      const reader =
-        new FileReader();
+$("printScoreButton").onclick = () => {
 
-      reader.onload =
-        function(event){
+  if(!activeRound) return;
 
-          const img =
-            new Image();
-
-          img.onload =
-            function(){
-
-              const maxSize = 600;
-
-              let width =
-                img.width;
-
-              let height =
-                img.height;
-
-
-              if(width > maxSize){
-
-                height =
-                  height *
-                  maxSize /
-                  width;
-
-                width =
-                  maxSize;
-
-              }
-
-
-              if(height > maxSize){
-
-                width =
-                  width *
-                  maxSize /
-                  height;
-
-                height =
-                  maxSize;
-
-              }
-
-
-              const canvas =
-                document.createElement(
-                  "canvas"
-                );
-
-              canvas.width =
-                Math.round(width);
-
-              canvas.height =
-                Math.round(height);
-
-
-              const context =
-                canvas.getContext(
-                  "2d"
-                );
-
-              context.drawImage(
-                img,
-                0,
-                0,
-                canvas.width,
-                canvas.height
-              );
-
-
-              resolve(
-                canvas.toDataURL(
-                  "image/jpeg",
-                  .78
-                )
-              );
-
-            };
-
-
-          img.onerror =
-            reject;
-
-          img.src =
-            event.target.result;
-
-        };
-
-
-      reader.onerror =
-        reject;
-
-      reader.readAsDataURL(file);
-
-    }
+  const printWindow = window.open(
+    "",
+    "_blank",
+    "width=850,height=750"
   );
 
-}
+  if(!printWindow){
 
-
-/* =========================================================
-   PROFILE RENDER
-   ========================================================= */
-
-function renderProfiles(){
-
-  const container =
-    document.getElementById(
-      "profiles-list"
-    );
-
-  const search =
-    (
-      document.getElementById(
-        "profile-search"
-      )?.value || ""
-    )
-    .trim()
-    .toLowerCase();
-
-
-  const filtered =
-    golferProfiles.filter(
-      profile => {
-
-        if(!search){
-          return true;
-        }
-
-        return (
-
-          profile.name
-            .toLowerCase()
-            .includes(search)
-
-          ||
-
-          profile.location
-            .toLowerCase()
-            .includes(search)
-
-          ||
-
-          profile.course
-            .toLowerCase()
-            .includes(search)
-
-        );
-
-      }
-    );
-
-
-  container.innerHTML="";
-
-
-  if(!filtered.length){
-
-    container.innerHTML = `
-      <div class="col-span-full empty-state">
-        No golfers matched your search.
-      </div>
-    `;
+    showToast("Allow pop-ups to print your scorecard.");
 
     return;
 
   }
 
+  const data = readScorecard();
 
-  filtered.forEach(profile => {
+  const headers = [
+    "Hole",
+    "Par",
+    ...activeRound.players
+  ].map(name =>
+    "<th>"+escapeHTML(name)+"</th>"
+  ).join("");
 
-    const card =
-      document.createElement("div");
+  let rows = "";
 
-    card.className =
-      "golf-card-bg border-2 border-[#1E4D32] p-5 rounded-xl shadow-md hover:border-[#D4AF37] transition flex gap-4 items-start";
+  for(let index=0;index<activeRound.holes;index++){
 
+    rows += "<tr>"+
+      [
+        index+1,
+        data.pars[index] ?? "—",
+        ...data.scores.map(scores =>
+          scores[index] ?? "—"
+        )
+      ].map(value =>
+        "<td>"+escapeHTML(value)+"</td>"
+      ).join("")+
+      "</tr>";
 
-    const image =
-      document.createElement("img");
+  }
 
-    image.src =
-      profile.photo;
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <title>GolfMixer Scorecard</title>
+    <style>
+      body{font-family:Arial,sans-serif;padding:25px;color:#111}
+      h1{color:#17452A}
+      table{width:100%;border-collapse:collapse}
+      th,td{border:1px solid #888;padding:8px;text-align:center}
+      th{background:#E8EFE9}
+    </style>
+    </head>
+    <body>
+      <h1>GolfMixer.com</h1>
+      <h2>${escapeHTML(activeRound.course)}</h2>
+      <p>${escapeHTML(activeRound.date)}</p>
+      <table>
+        <thead><tr>${headers}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <p>The Gold Standard for the Golf Community</p>
+    </body>
+    </html>
+  `);
 
-    image.alt =
-      `${profile.name} golf profile photo`;
+  printWindow.document.close();
 
-    image.className =
-      "w-20 h-20 rounded-full object-cover border-2 border-[#D4AF37] flex-shrink-0";
+  printWindow.focus();
 
+  setTimeout(() => {
 
-    const content =
-      document.createElement("div");
+    printWindow.print();
 
-    content.className =
-      "min-w-0 flex-1";
+  },300);
 
+};
 
-    const title =
-      document.createElement("div");
+/* PERSONAL STATISTICS */
 
-    title.className =
-      "flex flex-wrap items-center gap-2";
+function renderStatistics(){
 
+  const rounds = getList("rounds");
 
-    const name =
-      document.createElement("h4");
+  const eighteen = rounds.filter(round =>
+    round.holes === 18 &&
+    Number.isFinite(round.totals?.[0])
+  );
 
-    name.className =
-      "text-xl font-bold gold-text";
+  const nine = rounds.filter(round =>
+    round.holes === 9 &&
+    Number.isFinite(round.totals?.[0])
+  );
 
-    name.textContent =
-      profile.name;
+  $("statRounds").textContent = rounds.length;
 
+  $("statBest").textContent =
+    eighteen.length
+      ? Math.min(...eighteen.map(round =>
+          round.totals[0]
+        ))
+      : "—";
 
-    const handicap =
-      document.createElement("span");
+  $("statAverage").textContent =
+    eighteen.length
+      ? (
+          eighteen.reduce(
+            (sum,round) => sum+round.totals[0],
+            0
+          )/eighteen.length
+        ).toFixed(1)
+      : "—";
 
-    handicap.className =
-      "badge";
+  $("statBestNine").textContent =
+    nine.length
+      ? Math.min(...nine.map(round =>
+          round.totals[0]
+        ))
+      : "—";
 
-    handicap.textContent =
-      profile.handicap;
+  $("roundHistory").replaceChildren();
 
+  if(!rounds.length){
 
-    title.appendChild(name);
-    title.appendChild(handicap);
-
-
-    const details =
-      document.createElement("p");
-
-    details.className =
-      "text-xs font-bold text-gray-400 mt-1";
-
-    details.textContent =
-      `${profile.course} • ${profile.location}`;
-
-
-    const bio =
-      document.createElement("p");
-
-    bio.className =
-      "text-sm text-gray-300 mt-2";
-
-    bio.textContent =
-      profile.bio || "GolfMixer member.";
-
-
-    content.appendChild(title);
-    content.appendChild(details);
-    content.appendChild(bio);
-
-
-    if(
-      activeUserProfile &&
-      activeUserProfile.id === profile.id
-    ){
-
-      const you =
-        document.createElement("span");
-
-      you.className =
-        "inline-block text-xs text-green-300 font-bold mt-2";
-
-      you.textContent =
-        "Your active profile";
-
-      content.appendChild(you);
-
-    }
-
-
-    card.appendChild(image);
-    card.appendChild(content);
-
-    container.appendChild(card);
-
-  });
-
-}
-
-
-/* =========================================================
-   SOCIAL POSTS
-   ========================================================= */
-
-function createSocialPost(event){
-
-  event.preventDefault();
-
-
-  const author =
-    cleanText(
-      document.getElementById(
-        "social-author"
-      ).value
-    );
-
-  const club =
-    cleanText(
-      document.getElementById(
-        "social-club"
-      ).value
-    );
-
-  const activity =
-    document.getElementById(
-      "social-activity"
-    ).value;
-
-  const date =
-    document.getElementById(
-      "social-date"
-    ).value;
-
-  const desc =
-    cleanText(
-      document.getElementById(
-        "social-desc"
-      ).value
-    );
-
-
-  if(
-    !author ||
-    !club ||
-    !date ||
-    !desc
-  ){
-
-    showToast(
-      "Please complete all social event fields."
+    emptyMessage(
+      $("roundHistory"),
+      "Complete and save a scorecard to begin tracking your golf statistics."
     );
 
     return;
 
   }
 
+  rounds.forEach(round => {
 
-  socialPosts.unshift({
+    const card = document.createElement("article");
 
-    id:Date.now(),
+    card.className = "history-card";
 
-    author,
+    const title = document.createElement("h3");
 
-    club,
+    title.textContent = round.course;
 
-    activity,
-
-    date,
-
-    desc,
-
-    attendees:[author],
-
-    createdAt:Date.now()
-
-  });
-
-
-  writeStorage(
-    STORAGE.socials,
-    socialPosts
-  );
-
-
-  document
-    .getElementById("social-form")
-    .reset();
-
-
-  renderSocialFeed();
-
-  showToast(
-    "Your 19th Hole social event was posted."
-  );
-
-}
-
-
-function renderSocialFeed(){
-
-  const container =
-    document.getElementById(
-      "social-feed"
-    );
-
-  container.innerHTML="";
-
-
-  if(!socialPosts.length){
-
-    container.innerHTML = `
-      <div class="empty-state">
-        No social events have been posted yet.
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  const sorted =
-    [...socialPosts]
-      .sort(
-        (a,b) =>
-          getDateValue(a.date) -
-          getDateValue(b.date)
-      );
-
-
-  sorted.forEach(post => {
-
-    const card =
-      document.createElement("div");
-
-    card.className =
-      "golf-card-bg border-2 border-[#1E4D32] p-6 rounded-xl shadow-md hover:border-[#D4AF37] transition";
-
-
-    const header =
-      document.createElement("div");
-
-    header.className =
-      "flex flex-col sm:flex-row justify-between gap-2 border-b border-[#1E4D32] pb-3";
-
-
-    const heading =
-      document.createElement("div");
-
-
-    const badge =
-      document.createElement("span");
-
-    badge.className =
-      "badge";
-
-    badge.textContent =
-      post.activity;
-
-
-    const club =
-      document.createElement("h4");
-
-    club.className =
-      "text-xl font-bold gold-text mt-1";
-
-    club.textContent =
-      post.club;
-
-
-    heading.appendChild(badge);
-    heading.appendChild(club);
-
-
-    const date =
-      document.createElement("span");
-
-    date.className =
-      "text-xs font-semibold text-gray-400";
+    const date = document.createElement("p");
 
     date.textContent =
-      formatDate(post.date);
+      round.date+" · "+round.holes+" holes";
 
+    card.append(title,date);
 
-    header.appendChild(heading);
-    header.appendChild(date);
+    round.players.forEach((name,index) => {
 
+      const p = document.createElement("p");
 
-    const description =
-      document.createElement("p");
+      const total = round.totals[index];
 
-    description.className =
-      "text-gray-200 text-base mt-4";
+      const relative = total-round.totalPar;
 
-    description.textContent =
-      post.desc;
+      p.textContent =
+        name+": "+total+" strokes ("+
+        (relative > 0 ? "+" : "")+
+        relative+" to par)";
 
+      card.appendChild(p);
 
-    const attendees =
-      document.createElement("p");
+    });
 
-    attendees.className =
-      "text-xs text-gray-400 mt-3";
+    const actions = document.createElement("div");
 
-    attendees.textContent =
-      `Attending Members (${post.attendees.length}): ${post.attendees.join(", ")}`;
+    actions.className = "actions";
 
+    actions.appendChild(
+      actionButton("Delete Round",() => {
 
-    const bottom =
-      document.createElement("div");
+        if(!confirm("Delete this saved golf round?")){
 
-    bottom.className =
-      "flex flex-col sm:flex-row justify-between sm:items-center gap-3 pt-4";
+          return;
 
+        }
 
-    const host =
-      document.createElement("span");
+        if(writeData(
+          "rounds",
+          getList("rounds").filter(
+            item => item.id !== round.id
+          )
+        )){
 
-    host.className =
-      "text-gray-400 text-sm";
+          renderStatistics();
 
-    host.textContent =
-      `Hosted by ${post.author}`;
+          updateDashboard();
 
+        }
 
-    const button =
-      document.createElement("button");
+      })
+    );
 
-    button.className =
-      "gold-button px-4 py-2 rounded-lg";
+    card.appendChild(actions);
 
-    button.textContent =
-      "RSVP / Join";
+    $("roundHistory").appendChild(card);
 
-    button.onclick =
-      function(){
+  });
 
-        joinSocial(post.id);
+}
 
-      };
+/* HANDICAP ESTIMATOR */
 
+function addHandicapRow(){
 
-    bottom.appendChild(host);
-    bottom.appendChild(button);
+  if($("handicapRows").children.length >= 20){
 
+    showToast("Enter up to 20 recent rounds.");
 
-    card.appendChild(header);
-    card.appendChild(description);
-    card.appendChild(attendees);
-    card.appendChild(bottom);
+    return;
 
+  }
+
+  const row = document.createElement("div");
+
+  row.className = "handicap-row";
+
+  const fields = [
+    ["Adjusted gross score","score",1,300,1,"85"],
+    ["Course rating","rating",40,90,.1,"72.0"],
+    ["Slope rating","slope",55,155,1,"113"]
+  ];
+
+  fields.forEach(([label,key,min,max,step,placeholder]) => {
+
+    const field = document.createElement("div");
+
+    field.className = "field";
+
+    const id = makeID();
+
+    const text = document.createElement("label");
+
+    text.htmlFor = id;
+    text.textContent = label;
+
+    const input = document.createElement("input");
+
+    input.id = id;
+    input.type = "number";
+    input.min = min;
+    input.max = max;
+    input.step = step;
+    input.placeholder = placeholder;
+    input.dataset.field = key;
+
+    field.append(text,input);
+
+    row.appendChild(field);
+
+  });
+
+  row.appendChild(
+    actionButton("Remove",() => {
+
+      row.remove();
+
+      $("handicapResult").textContent = "—";
+
+      $("handicapExplanation").textContent = "";
+
+    })
+  );
+
+  $("handicapRows").appendChild(row);
+
+}
+
+$("addHandicapRound").onclick = addHandicapRow;
+
+$("resetHandicap").onclick = () => {
+
+  $("handicapRows").replaceChildren();
+
+  for(let index=0;index<3;index++){
+
+    addHandicapRow();
+
+  }
+
+  $("handicapResult").textContent = "—";
+
+  $("handicapExplanation").textContent = "";
+
+};
+
+$("calculateHandicap").onclick = () => {
+
+  const rows = Array.from(
+    $("handicapRows").children
+  );
+
+  const differentials = [];
+
+  for(const row of rows){
+
+    const scoreInput = row.querySelector(
+      '[data-field="score"]'
+    );
+
+    const ratingInput = row.querySelector(
+      '[data-field="rating"]'
+    );
+
+    const slopeInput = row.querySelector(
+      '[data-field="slope"]'
+    );
+
+    const values = [
+      scoreInput.value,
+      ratingInput.value,
+      slopeInput.value
+    ];
+
+    if(values.every(value => value === "")){
+
+      continue;
+
+    }
+
+    if(values.some(value => value === "")){
+
+      showToast("Complete all three fields for each round.");
+
+      return;
+
+    }
+
+    const score = Number(scoreInput.value);
+    const rating = Number(ratingInput.value);
+    const slope = Number(slopeInput.value);
+
+    if(!Number.isInteger(score) ||
+       score < 1 ||
+       score > 300 ||
+       rating < 40 ||
+       rating > 90 ||
+       !Number.isInteger(slope) ||
+       slope < 55 ||
+       slope > 155){
+
+      showToast("Check your score, course rating and slope rating.");
+
+      return;
+
+    }
+
+    const differential =
+      (113/slope)*(score-rating);
+
+    differentials.push(
+      Math.round(differential*10)/10
+    );
+
+  }
+
+  const count = differentials.length;
+
+  if(count < 3){
+
+    $("handicapResult").textContent = "—";
+
+    $("handicapExplanation").textContent =
+      "Enter at least three complete 18-hole rounds.";
+
+    return;
+
+  }
+
+  differentials.sort((a,b) => a-b);
+
+  let useCount = 1;
+
+  let adjustment = 0;
+
+  if(count === 3){
+
+    useCount = 1;
+    adjustment = -2;
+
+  }else if(count === 4){
+
+    useCount = 1;
+    adjustment = -1;
+
+  }else if(count === 5){
+
+    useCount = 1;
+
+  }else if(count === 6){
+
+    useCount = 2;
+    adjustment = -1;
+
+  }else if(count <= 8){
+
+    useCount = 2;
+
+  }else if(count <= 11){
+
+    useCount = 3;
+
+  }else if(count <= 14){
+
+    useCount = 4;
+
+  }else if(count <= 16){
+
+    useCount = 5;
+
+  }else if(count <= 18){
+
+    useCount = 6;
+
+  }else if(count === 19){
+
+    useCount = 7;
+
+  }else{
+
+    useCount = 8;
+
+  }
+
+  const selected = differentials.slice(0,useCount);
+
+  const average = selected.reduce(
+    (sum,value) => sum+value,0
+  )/useCount;
+
+  const estimate = Math.min(
+    54,
+    Math.round((average+adjustment)*10)/10
+  );
+
+  $("handicapResult").textContent =
+    estimate < 0
+      ? "+"+Math.abs(estimate).toFixed(1)
+      : estimate.toFixed(1);
+
+  $("handicapExplanation").textContent =
+    "Unofficial estimate based on "+
+    useCount+" lowest score differential"+
+    (useCount === 1 ? "" : "s")+
+    " from "+count+" submitted rounds."+
+    " Selected differentials: "+
+    selected.join(", ")+
+    ". Adjustment: "+adjustment.toFixed(1)+".";
+
+};
+
+/* GOLF RESOURCE DIRECTORY */
+
+const teeTimes = [
+
+  [
+    "⛳",
+    "GolfNow",
+    "Explore available tee times and golf course reservations.",
+    "https://www.golfnow.com/"
+  ],
+
+  [
+    "🏌️",
+    "TeeOff",
+    "Discover golf courses and tee time booking options.",
+    "https://www.teeoff.com/"
+  ],
+
+  [
+    "📅",
+    "GolfPass",
+    "Golf travel, instruction and tee time resources.",
+    "https://www.golfpass.com/"
+  ],
+
+  [
+    "🏆",
+    "Supreme Golf",
+    "Explore tee time discovery and booking options.",
+    "https://supremegolf.com/"
+  ],
+
+  [
+    "🌎",
+    "Golfbreaks",
+    "Golf vacations, resorts and golf travel.",
+    "https://www.golfbreaks.com/"
+  ],
+
+  [
+    "📍",
+    "Local Golf Courses",
+    "Find golf courses and contact them directly.",
+    "#directory"
+  ]
+
+];
+
+const newsResources = [
+
+  [
+    "🏆",
+    "PGA TOUR",
+    "Official tournament schedules, golf news and leaderboards.",
+    "https://www.pgatour.com/"
+  ],
+
+  [
+    "⛳",
+    "LPGA",
+    "Women's professional golf news and tournaments.",
+    "https://www.lpga.com/"
+  ],
+
+  [
+    "🌎",
+    "DP World Tour",
+    "International professional golf tournaments.",
+    "https://www.europeantour.com/dpworld-tour/"
+  ],
+
+  [
+    "🏌️",
+    "LIV Golf",
+    "Tournament information and golf news.",
+    "https://www.livgolf.com/"
+  ],
+
+  [
+    "🌺",
+    "The Masters",
+    "Official Masters Tournament information.",
+    "https://www.masters.com/"
+  ],
+
+  [
+    "🏆",
+    "U.S. Open",
+    "Official U.S. Open championship information.",
+    "https://www.usopen.com/"
+  ],
+
+  [
+    "⛳",
+    "The Open",
+    "Official Open Championship information.",
+    "https://www.theopen.com/"
+  ],
+
+  [
+    "🏆",
+    "PGA Championship",
+    "Championship news and tournament coverage.",
+    "https://www.pgachampionship.com/"
+  ],
+
+  [
+    "📰",
+    "Golf Channel",
+    "Golf coverage, news and tournament information.",
+    "https://www.golfchannel.com/"
+  ],
+
+  [
+    "📰",
+    "Golf Digest",
+    "Golf news, instruction and equipment coverage.",
+    "https://www.golfdigest.com/"
+  ],
+
+  [
+    "📰",
+    "Golfweek",
+    "Professional and amateur golf news.",
+    "https://golfweek.usatoday.com/"
+  ],
+
+  [
+    "🌐",
+    "Latest Golf Headlines",
+    "Explore current golf news from multiple publishers.",
+    "https://news.google.com/search?q=golf"
+  ]
+
+];
+
+const shoppingResources = [
+
+  [
+    "🛍️",
+    "PGA TOUR Superstore",
+    "Golf clubs, apparel, equipment and accessories.",
+    "https://www.pgatoursuperstore.com/"
+  ],
+
+  [
+    "⛳",
+    "Golf Galaxy",
+    "Golf equipment, clubs and apparel.",
+    "https://www.golfgalaxy.com/"
+  ],
+
+  [
+    "🏌️",
+    "Callaway Golf",
+    "Golf clubs, balls and accessories.",
+    "https://www.callawaygolf.com/"
+  ],
+
+  [
+    "🏌️",
+    "TaylorMade",
+    "Golf clubs and golf equipment.",
+    "https://www.taylormadegolf.com/"
+  ],
+
+  [
+    "⛳",
+    "Titleist",
+    "Golf balls, clubs and equipment.",
+    "https://www.titleist.com/"
+  ],
+
+  [
+    "🏌️",
+    "PING",
+    "Golf clubs and fitting resources.",
+    "https://ping.com/"
+  ],
+
+  [
+    "👟",
+    "FootJoy",
+    "Golf shoes, gloves and apparel.",
+    "https://www.footjoy.com/"
+  ],
+
+  [
+    "🛒",
+    "Amazon Golf",
+    "Golf products and accessories.",
+    "https://www.amazon.com/s?k=golf+equipment"
+  ],
+
+  [
+    "🛒",
+    "GlobalGolf",
+    "New and pre-owned golf equipment.",
+    "https://www.globalgolf.com/"
+  ],
+
+  [
+    "🏌️",
+    "2nd Swing Golf",
+    "New and used golf clubs.",
+    "https://www.2ndswing.com/"
+  ],
+
+  [
+    "🛍️",
+    "DICK'S Sporting Goods",
+    "Golf equipment, clothing and accessories.",
+    "https://www.dickssportinggoods.com/"
+  ],
+
+  [
+    "📍",
+    "Garmin Golf",
+    "Golf GPS devices and golf technology.",
+    "https://www.garmin.com/en-US/c/sports-fitness/golf/"
+  ]
+
+];
+
+const instructionResources = [
+
+  [
+    "📖",
+    "USGA Rules of Golf",
+    "Official rules and golf education resources.",
+    "https://www.usga.org/rules-hub.html"
+  ],
+
+  [
+    "🏌️",
+    "PGA of America",
+    "Golf professionals and instructional resources.",
+    "https://www.pga.com/"
+  ],
+
+  [
+    "📚",
+    "The R&A",
+    "Golf rules, development and championship resources.",
+    "https://www.randa.org/"
+  ],
+
+  [
+    "🎥",
+    "Golf Instruction Videos",
+    "Explore golf swing and instructional videos.",
+    "https://www.youtube.com/results?search_query=golf+instruction"
+  ],
+
+  [
+    "⛳",
+    "First Tee",
+    "Youth development through the game of golf.",
+    "https://firsttee.org/"
+  ],
+
+  [
+    "🧮",
+    "USGA Handicapping",
+    "Official World Handicap System resources.",
+    "https://www.usga.org/handicapping.html"
+  ]
+
+];
+
+function renderResources(containerID,resources){
+
+  const container = $(containerID);
+
+  container.replaceChildren();
+
+  resources.forEach(([icon,name,description,url]) => {
+
+    const card = document.createElement("article");
+
+    card.className = "resource-card";
+
+    const symbol = document.createElement("div");
+
+    symbol.className = "resource-icon";
+    symbol.textContent = icon;
+
+    const title = document.createElement("h3");
+
+    title.textContent = name;
+
+    const text = document.createElement("p");
+
+    text.textContent = description;
+
+    let link;
+
+    if(url.startsWith("#")){
+
+      link = document.createElement("a");
+
+      link.href = url;
+      link.className = "gold-button";
+      link.textContent = "Explore";
+
+    }else{
+
+      link = externalLink(
+        "Visit Website ↗",
+        url,
+        "gold-button"
+      );
+
+    }
+
+    card.append(symbol,title,text,link);
 
     container.appendChild(card);
 
@@ -2684,683 +6297,54 @@ function renderSocialFeed(){
 
 }
 
-
-function joinSocial(postId){
-
-  const post =
-    socialPosts.find(
-      item => item.id === postId
-    );
-
-  if(!post){
-    return;
-  }
-
-
-  const userName =
-    getCurrentUserName();
-
-
-  if(!userName){
-    return;
-  }
-
-
-  if(
-    post.attendees.includes(userName)
-  ){
-
-    showToast(
-      "You are already RSVP'd for this social."
-    );
-
-    return;
-
-  }
-
-
-  post.attendees.push(userName);
-
-
-  writeStorage(
-    STORAGE.socials,
-    socialPosts
-  );
-
-
-  renderSocialFeed();
-
-  showToast(
-    `RSVP confirmed for ${post.club}.`
-  );
-
-}
-
-
-function clearExpiredSocials(){
-
-  const now =
-    Date.now();
-
-
-  socialPosts =
-    socialPosts.filter(
-      post =>
-        !post.date ||
-        getDateValue(post.date) >= now
-    );
-
-
-  writeStorage(
-    STORAGE.socials,
-    socialPosts
-  );
-
-
-  renderSocialFeed();
-
-  showToast(
-    "Expired social events removed."
-  );
-
-}
-
-
-/* =========================================================
-   MIXERS
-   ========================================================= */
-
-function createMixer(event){
+$("shoppingForm").addEventListener("submit",event => {
 
   event.preventDefault();
 
+  const query = $("shoppingQuery").value.trim();
 
-  const host =
-    cleanText(
-      document.getElementById(
-        "host-name"
-      ).value
-    );
-
-  const course =
-    cleanText(
-      document.getElementById(
-        "mixer-course"
-      ).value
-    );
-
-  const type =
-    document.getElementById(
-      "mixer-type"
-    ).value;
-
-  const date =
-    document.getElementById(
-      "mixer-date"
-    ).value;
-
-  const totalSpots =
-    Number(
-      document.getElementById(
-        "mixer-spots"
-      ).value
-    );
-
-
-  if(
-    !host ||
-    !course ||
-    !date
-  ){
-
-    showToast(
-      "Please complete all mixer fields."
-    );
-
-    return;
-
-  }
-
-
-  golfMixers.unshift({
-
-    id:Date.now(),
-
-    host,
-
-    course,
-
-    type,
-
-    date,
-
-    totalSpots,
-
-    attendees:[host],
-
-    createdAt:Date.now()
-
-  });
-
-
-  writeStorage(
-    STORAGE.mixers,
-    golfMixers
-  );
-
-
-  document
-    .getElementById("mixer-form")
-    .reset();
-
-
-  renderMixers();
-
-  updateCounters();
-
-  showToast(
-    "Golf mixer published successfully."
-  );
-
-}
-
-
-function renderMixers(){
-
-  const container =
-    document.getElementById(
-      "mixers-list"
-    );
-
-  const filter =
-    document.getElementById(
-      "mixer-filter"
-    ).value;
-
-
-  let list =
-    [...golfMixers];
-
-
-  list.sort(
-    (a,b) =>
-      getDateValue(a.date) -
-      getDateValue(b.date)
-  );
-
-
-  if(filter === "open"){
-
-    list =
-      list.filter(
-        mixer =>
-          mixer.attendees.length <
-          mixer.totalSpots
-      );
-
-  }
-
-
-  if(filter === "full"){
-
-    list =
-      list.filter(
-        mixer =>
-          mixer.attendees.length >=
-          mixer.totalSpots
-      );
-
-  }
-
-
-  container.innerHTML="";
-
-
-  if(!list.length){
-
-    container.innerHTML = `
-      <div class="empty-state">
-        No mixers match this filter.
-      </div>
-    `;
-
-    return;
-
-  }
-
-
-  list.forEach(mixer => {
-
-    const spotsLeft =
-      Math.max(
-        0,
-        mixer.totalSpots -
-        mixer.attendees.length
-      );
-
-
-    const isFull =
-      spotsLeft === 0;
-
-
-    const card =
-      document.createElement("div");
-
-    card.className =
-      "golf-card-bg border-2 border-[#1E4D32] p-5 rounded-xl shadow-md hover:border-[#D4AF37] transition";
-
-
-    card.innerHTML = `
-
-      <div class="flex flex-col sm:flex-row justify-between gap-4">
-
-        <div>
-
-          <div class="flex flex-wrap items-center gap-2">
-
-            <span class="font-bold text-xl gold-text">
-              ${escapeHTML(mixer.type)}
-            </span>
-
-            <span class="status-badge ${isFull ? "status-full" : "status-open"}">
-              ${isFull ? "FULL" : `${spotsLeft} spot${spotsLeft === 1 ? "" : "s"} left`}
-            </span>
-
-          </div>
-
-          <p class="text-gray-200 font-semibold mt-2">
-            ${escapeHTML(mixer.course)}
-          </p>
-
-          <p class="text-sm text-gray-400 mt-1">
-            Hosted by <strong class="text-gray-200">
-              ${escapeHTML(mixer.host)}
-            </strong>
-          </p>
-
-          <p class="text-sm text-gray-400 mt-1">
-            ${formatDate(mixer.date)}
-          </p>
-
-          <p class="text-xs text-gray-400 mt-2">
-            Players:
-            ${mixer.attendees
-              .map(name => escapeHTML(name))
-              .join(", ")}
-          </p>
-
-        </div>
-
-        <button
-          onclick="joinMixer(${Number(mixer.id)})"
-          ${isFull ? "disabled" : ""}
-          class="gold-button px-5 py-2.5 rounded-lg text-sm disabled:opacity-40 disabled:cursor-not-allowed">
-          ${isFull ? "Group Full" : "Join Group"}
-        </button>
-
-      </div>
-
-    `;
-
-
-    container.appendChild(card);
-
-  });
-
-}
-
-
-function joinMixer(mixerId){
-
-  const mixer =
-    golfMixers.find(
-      item =>
-        item.id === mixerId
-    );
-
-
-  if(!mixer){
-    return;
-  }
-
-
-  if(
-    mixer.attendees.length >=
-    mixer.totalSpots
-  ){
-
-    showToast(
-      "This golf mixer is full."
-    );
-
-    return;
-
-  }
-
-
-  const userName =
-    getCurrentUserName();
-
-
-  if(!userName){
-    return;
-  }
-
-
-  if(
-    mixer.attendees.includes(
-      userName
-    )
-  ){
-
-    showToast(
-      "You are already in this group."
-    );
-
-    return;
-
-  }
-
-
-  mixer.attendees.push(
-    userName
-  );
-
-
-  writeStorage(
-    STORAGE.mixers,
-    golfMixers
-  );
-
-
-  renderMixers();
-
-  showToast(
-    `You joined the ${mixer.type}.`
-  );
-
-}
-
-
-/* =========================================================
-   USER NAME
-   ========================================================= */
-
-function getCurrentUserName(){
-
-  if(
-    activeUserProfile &&
-    activeUserProfile.name
-  ){
-
-    return activeUserProfile.name;
-
-  }
-
-
-  const name =
-    prompt(
-      "Enter your display name to join:"
-    );
-
-
-  if(!name){
-    return null;
-  }
-
-
-  const cleaned =
-    cleanText(name);
-
-
-  if(!cleaned){
-    return null;
-  }
-
-
-  return cleaned;
-
-}
-
-
-function autoFillUserForms(){
-
-  if(
-    !activeUserProfile
-  ){
-    return;
-  }
-
-
-  const social =
-    document.getElementById(
-      "social-author"
-    );
-
-  const host =
-    document.getElementById(
-      "host-name"
-    );
-
-
-  if(social){
-    social.value =
-      activeUserProfile.name;
-  }
-
-
-  if(host){
-    host.value =
-      activeUserProfile.name;
-  }
-
-}
-
-
-/* =========================================================
-   COUNTERS
-   ========================================================= */
-
-function updateCounters(){
-
-  document
-    .getElementById("course-count")
-    .textContent =
-      courseDatabase.length;
-
-
-  document
-    .getElementById("mixer-count")
-    .textContent =
-      golfMixers.length;
-
-
-  document
-    .getElementById("profile-count")
-    .textContent =
-      golferProfiles.length;
-
-}
-
-
-/* =========================================================
-   DATE HELPERS
-   ========================================================= */
-
-function setupDateMinimums(){
-
-  const now =
-    new Date();
-
-
-  const local =
-    new Date(
-      now.getTime() -
-      now.getTimezoneOffset()*60000
-    )
-    .toISOString()
-    .slice(0,16);
-
-
-  const mixerDate =
-    document.getElementById(
-      "mixer-date"
-    );
-
-  const socialDate =
-    document.getElementById(
-      "social-date"
-    );
-
-
-  if(mixerDate){
-    mixerDate.min =
-      local;
-  }
-
-
-  if(socialDate){
-    socialDate.min =
-      local;
-  }
-
-}
-
-
-function getDateValue(value){
-
-  if(!value){
-    return Number.MAX_SAFE_INTEGER;
-  }
-
-
-  const time =
-    new Date(value)
-      .getTime();
-
-
-  return Number.isNaN(time)
-    ? Number.MAX_SAFE_INTEGER
-    : time;
-
-}
-
-
-function formatDate(value){
-
-  if(!value){
-    return "Date to be announced";
-  }
-
-
-  const date =
-    new Date(value);
-
-
-  if(Number.isNaN(date.getTime())){
-    return "Date to be announced";
-  }
-
-
-  return date.toLocaleString(
-    undefined,
-    {
-      dateStyle:"medium",
-      timeStyle:"short"
-    }
-  );
-
-}
-
-
-/* =========================================================
-   SECURITY / TEXT SANITIZATION
-   ========================================================= */
-
-function cleanText(value){
-
-  return String(value || "")
-    .replace(/\s+/g," ")
-    .trim();
-
-}
-
-
-function escapeHTML(value){
-
-  return String(value ?? "")
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
-
-}
-
-
-function escapeAttribute(value){
-
-  return String(value ?? "")
-    .replace(/"/g,"%22")
-    .replace(/</g,"%3C")
-    .replace(/>/g,"%3E");
-
-}
-
-
-/* =========================================================
-   EXPORT USER DATA
-   ========================================================= */
-
-function exportMyData(){
-
-  const data = {
-
-    exportedAt:
-      new Date().toISOString(),
-
-    activeProfile:
-      activeUserProfile,
-
-    profiles:
-      golferProfiles,
-
-    socialPosts:
-      socialPosts,
-
-    golfMixers:
-      golfMixers
-
-  };
-
-
-  const blob =
-    new Blob(
-      [
-        JSON.stringify(
-          data,
-          null,
-          2
-        )
-      ],
-      {
-        type:"application/json"
-      }
-    );
-
+  if(!query) return;
 
   const url =
-    URL.createObjectURL(blob);
+    "https://www.google.com/search?tbm=shop&q="+
+    encodeURIComponent("golf "+query);
 
+  window.open(url,"_blank","noopener,noreferrer");
 
-  const link =
-    document.createElement("a");
+});
 
-  link.href =
-    url;
+/* DASHBOARD */
 
-  link.download =
-    "golfmixer-my-data.json";
+function updateDashboard(){
+
+  $("courseCount").textContent = allCourses.length;
+
+  $("eventCount").textContent =
+    getList("events").length;
+
+  $("roundCount").textContent =
+    getList("rounds").length;
+
+  $("favoriteCount").textContent =
+    getList("favorites").length;
+
+}
+
+/* DATA EXPORT */
+
+function downloadJSON(filename,data){
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = filename;
 
   document.body.appendChild(link);
 
@@ -3368,193 +6352,355 @@ function exportMyData(){
 
   link.remove();
 
-  URL.revokeObjectURL(url);
-
-
-  showToast(
-    "Your GolfMixer data has been exported."
-  );
+  setTimeout(() => URL.revokeObjectURL(url),1000);
 
 }
 
+$("exportRoundsButton").onclick = () => {
 
-/* =========================================================
-   DELETE LOCAL DATA
-   ========================================================= */
+  const rounds = getList("rounds");
 
-function clearMyData(){
+  if(!rounds.length){
 
-  const confirmed =
-    confirm(
-      "Delete the GolfMixer profiles, mixer posts and social posts stored in this browser? This cannot be undone."
-    );
+    showToast("No saved rounds to export.");
 
-
-  if(!confirmed){
     return;
+
   }
 
-
-  localStorage.removeItem(
-    STORAGE.profiles
+  downloadJSON(
+    "GolfMixer-Round-History.json",
+    rounds
   );
 
-  localStorage.removeItem(
-    STORAGE.socials
+};
+
+$("exportDataButton").onclick = () => {
+
+  downloadJSON(
+    "GolfMixer-My-Data.json",
+    {
+      profile:readData("profile",{}),
+      favorites:getList("favorites"),
+      events:getList("events"),
+      rounds:getList("rounds"),
+      exported:new Date().toISOString()
+    }
   );
 
-  localStorage.removeItem(
-    STORAGE.mixers
-  );
+};
 
-  localStorage.removeItem(
-    STORAGE.activeProfile
-  );
+$("clearDataButton").onclick = () => {
 
+  if(!confirm(
+    "Delete your GolfMixer profile, invitations, favorites, saved rounds and accessibility preferences from this browser?"
+  )){
 
-  golferProfiles =
-    [];
+    return;
 
-  socialPosts =
-    [];
+  }
 
-  golfMixers =
-    [];
+  try{
 
-  activeUserProfile =
-    null;
+    Object.keys(localStorage)
+      .filter(key => key.startsWith(STORAGE_PREFIX))
+      .forEach(key => localStorage.removeItem(key));
 
+    location.reload();
 
-  renderProfiles();
+  }catch{
 
-  renderSocialFeed();
+    showToast("Unable to clear browser storage.");
 
-  renderMixers();
+  }
 
-  updateCounters();
+};
 
-  showToast(
-    "Your locally stored GolfMixer data has been deleted."
-  );
+/* LEGAL INFORMATION */
+
+const legal = {
+
+  privacy:{
+
+    title:"Privacy Policy",
+
+    content:`
+
+      <h3>Personal information</h3>
+
+      <p>
+      GolfMixer.com does not require an account.
+      Personal profiles, invitations, favorite courses,
+      scorecards and accessibility preferences are
+      stored locally in your browser.
+      </p>
+
+      <h3>Location information</h3>
+
+      <p>
+      GPS is accessed only when you request it.
+      Location coordinates or entered city and ZIP
+      information are transmitted to external mapping,
+      geocoding and weather services as needed to
+      provide the requested results.
+      </p>
+
+      <h3>Third-party services</h3>
+
+      <p>
+      GolfMixer.com uses external services including
+      OpenStreetMap, Overpass API, Open-Meteo,
+      Zippopotam.us and Leaflet distribution services.
+      These services may receive your IP address,
+      browser information and requested search data.
+      </p>
+
+      <h3>Sharing invitations</h3>
+
+      <p>
+      Invitations and profiles are not automatically
+      published. Information you choose to share through
+      email, messaging or social media is handled by
+      those external services.
+      </p>
+
+      <h3>Local storage</h3>
+
+      <p>
+      Use Export My Data to save a copy of your
+      personal records. Use Clear My Data to remove
+      records created by this version of GolfMixer.com.
+      Older website versions may have separate
+      browser storage.
+      </p>
+
+      <h3>Contact</h3>
+
+      <p>
+      Privacy inquiries may be sent to
+      ALL4Aim@hotmail.com.
+      </p>
+
+    `
+
+  },
+
+  terms:{
+
+    title:"Terms of Use",
+
+    content:`
+
+      <h3>Independent platform</h3>
+
+      <p>
+      GolfMixer.com provides golf information,
+      external links and personal organization tools.
+      It does not operate golf courses or process
+      golf reservations.
+      </p>
+
+      <h3>Golf invitations</h3>
+
+      <p>
+      Users are responsible for their own invitations,
+      arrangements, attendance, payments and conduct.
+      GolfMixer.com does not verify participants
+      or guarantee attendance.
+      </p>
+
+      <h3>Third-party transactions</h3>
+
+      <p>
+      Purchases, reservations, refunds and customer
+      support are handled by the applicable third-party
+      service provider.
+      </p>
+
+      <h3>Acceptable use</h3>
+
+      <p>
+      Do not use the website or its sharing tools
+      for harassment, spam, fraud, unlawful activity
+      or unauthorized disclosure of personal information.
+      </p>
+
+      <h3>Availability</h3>
+
+      <p>
+      External services may become unavailable,
+      change their terms or impose usage limits.
+      Website functionality may change accordingly.
+      </p>
+
+    `
+
+  },
+
+  disclaimer:{
+
+    title:"Website Disclaimer",
+
+    content:`
+
+      <h3>Golf course information</h3>
+
+      <p>
+      Course listings are based on available
+      OpenStreetMap records. Listings may be incomplete,
+      outdated or inaccurate. Confirm operating hours,
+      public access, prices and reservations directly
+      with the golf course.
+      </p>
+
+      <h3>Weather and safety</h3>
+
+      <p>
+      Weather forecasts are estimates and should
+      not be relied upon as emergency warnings.
+      Follow official weather alerts and golf course
+      safety instructions.
+      </p>
+
+      <h3>Handicap calculations</h3>
+
+      <p>
+      The handicap estimator is educational and
+      unofficial. It does not establish a certified
+      Handicap Index or replace authorized
+      handicapping services.
+      </p>
+
+      <h3>Golf community</h3>
+
+      <p>
+      GolfMixer.com does not maintain a synchronized
+      public membership database. Personal profiles
+      and invitations are stored locally and shared
+      only at the user's direction.
+      </p>
+
+      <h3>Third-party trademarks</h3>
+
+      <p>
+      All third-party trademarks belong to their
+      respective owners. Directory listings do not
+      establish partnerships or endorsements.
+      </p>
+
+    `
+
+  },
+
+  accessibility:{
+
+    title:"Accessibility",
+
+    content:`
+
+      <p>
+      GolfMixer.com is designed to provide readable
+      text, high contrast, keyboard navigation
+      and responsive layouts.
+      </p>
+
+      <p>
+      Use the Large Text and High Contrast buttons
+      near the top of the website to adjust your
+      viewing preferences.
+      </p>
+
+      <p>
+      If you experience accessibility difficulties,
+      please contact ALL4Aim@hotmail.com.
+      </p>
+
+    `
+
+  }
+
+};
+
+document.querySelectorAll("[data-legal]").forEach(button => {
+
+  button.onclick = () => {
+
+    const item = legal[button.dataset.legal];
+
+    if(!item) return;
+
+    $("legalTitle").textContent = item.title;
+
+    $("legalContent").innerHTML = item.content;
+
+    $("legalDialog").showModal();
+
+  };
+
+});
+
+$("closeLegal").onclick = () => {
+
+  $("legalDialog").close();
+
+};
+
+/* INITIALIZE WEBSITE */
+
+$("year").textContent =
+  new Date().getFullYear();
+
+$("mixerDate").min = today();
+
+$("socialDate").min = today();
+
+$("scoreDate").value = today();
+
+applyAccessibility();
+
+initializeMap();
+
+restoreProfile();
+
+updatePlayerFields();
+
+renderFavorites();
+
+renderEvents();
+
+renderStatistics();
+
+renderResources(
+  "teeTimeResources",
+  teeTimes
+);
+
+renderResources(
+  "newsResources",
+  newsResources
+);
+
+renderResources(
+  "shoppingResources",
+  shoppingResources
+);
+
+renderResources(
+  "instructionResources",
+  instructionResources
+);
+
+for(let index=0;index<3;index++){
+
+  addHandicapRow();
 
 }
 
+updateDashboard();
 
-/* =========================================================
-   ESCAPE LINKS / SAFETY
-   ========================================================= */
-
-document.addEventListener(
-  "click",
-  function(event){
-
-    const link =
-      event.target.closest(
-        "a[target='_blank']"
-      );
-
-
-    if(!link){
-      return;
-    }
-
-
-    link.setAttribute(
-      "rel",
-      "noopener noreferrer"
-    );
-
-  }
-);
-
-
-/* =========================================================
-   KEEP DATA UPDATED BETWEEN TABS
-   ========================================================= */
-
-window.addEventListener(
-  "storage",
-  function(event){
-
-    if(
-      event.key ===
-      STORAGE.profiles
-    ){
-
-      golferProfiles =
-        readStorage(
-          STORAGE.profiles,
-          []
-        );
-
-      renderProfiles();
-
-      updateCounters();
-
-    }
-
-
-    if(
-      event.key ===
-      STORAGE.socials
-    ){
-
-      socialPosts =
-        readStorage(
-          STORAGE.socials,
-          []
-        );
-
-      renderSocialFeed();
-
-    }
-
-
-    if(
-      event.key ===
-      STORAGE.mixers
-    ){
-
-      golfMixers =
-        readStorage(
-          STORAGE.mixers,
-          []
-        );
-
-      renderMixers();
-
-      updateCounters();
-
-    }
-
-  }
-);
-
-
-/* =========================================================
-   PAGE VISIBILITY
-   ========================================================= */
-
-document.addEventListener(
-  "visibilitychange",
-  function(){
-
-    if(
-      document.visibilityState ===
-      "visible"
-    ){
-
-      renderProfiles();
-
-      renderSocialFeed();
-
-      renderMixers();
-
-      updateCounters();
-
-    }
-
-  }
+emptyMessage(
+  $("courseResults"),
+  "Search by city, ZIP code or GPS to discover actual mapped golf courses."
 );
 
 </script>
